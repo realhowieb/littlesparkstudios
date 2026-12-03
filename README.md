@@ -1,6 +1,8 @@
 # Little Spark Studios
 
 Storefront and content hub for **Little Spark Studios** and the **Sade's World** book series.
+Live at https://littlespark.hsfinest.com. The LittleSpark app is at https://studio.littlespark.hsfinest.com.
+
 Built with Next.js (App Router, TypeScript), Tailwind CSS 4, Supabase and lucide-react, and deployed on Render.
 
 ## Pages
@@ -77,7 +79,9 @@ npm run dev
 
 ## Deploy on Render
 
-New → Blueprint → choose this repo. Render reads `render.yaml` and asks for the Supabase values and site URL. Pushes to `main` deploy automatically.
+New → Blueprint → choose this repo. Render reads `render.yaml` and asks for the Supabase values and contact email. Pushes to `main` deploy automatically.
+
+Domains: add `littlespark.hsfinest.com` to this service, and in DNS for hsfinest.com add a CNAME `littlespark` pointing to this service's `onrender.com` address. The LittleSpark app uses `studio.littlespark.hsfinest.com` (CNAME `studio.littlespark` → `littlespark.onrender.com`).
 
 ## Before launch, check
 
