@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1100"><rect width="850" height="1100" fill="#fff"/><text x="425" y="130" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="600" font-size="64" fill="#1E293B">Trace the letters</text><g font-family="Fredoka,Arial,sans-serif" font-weight="600" font-size="150" fill="none" stroke="#94A3B8" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round">
+<g id="row"><line x1="70" y1="230" x2="780" y2="230" stroke="#94A3B8" stroke-dasharray="0" stroke-width="3"/><line x1="70" y1="300" x2="780" y2="300" stroke="#CBD5E1" stroke-dasharray="14 12" stroke-width="3"/><line x1="70" y1="370" x2="780" y2="370" stroke="#FB7185" stroke-dasharray="0" stroke-width="4"/></g>
+<text x="90" y="370">A A A A A</text>
+<use href="#row" y="240"/><text x="90" y="610">B B B B B</text>
+<use href="#row" y="480"/><text x="90" y="850">C C C C C</text></g>
+<g font-family="Fredoka,Arial,sans-serif" font-weight="600" font-size="150" fill="#1E293B"><text x="90" y="370" opacity="0"/></g></svg>

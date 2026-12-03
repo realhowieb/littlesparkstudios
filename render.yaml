@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: littlespark-studios
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: NEXT_PUBLIC_AMAZON_BOOK_URL
+        value: https://www.amazon.com/dp/B0HTGX44VX
+      - key: NEXT_PUBLIC_LITTLESPARK_URL
+        value: https://littlespark.onrender.com
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_CONTACT_EMAIL
+        sync: false
