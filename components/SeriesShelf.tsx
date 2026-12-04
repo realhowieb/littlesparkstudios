@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import AmazonButton from "./AmazonButton";
 import NotifyMeButton from "./NotifyMeButton";
 import SmartImage from "./SmartImage";
-import { COVER } from "@/lib/site";
+import { COVER, COVER_123 } from "@/lib/site";
 
 type Book = {
   title: string;
@@ -11,6 +11,8 @@ type Book = {
   status: "Available Now" | "Coming Soon" | "In Development";
   source?: string;
   art?: { bg: string; glyph: string };
+  /** Real cover art, when there is some. */
+  cover?: { src: string; alt: string };
 };
 
 const BOOKS: Book[] = [
@@ -25,6 +27,7 @@ const BOOKS: Book[] = [
     status: "Coming Soon",
     source: "notify-sades-world-123",
     art: { bg: "#38BDF8", glyph: "123" },
+    cover: COVER_123,
   },
   {
     title: "Sade's World: Colors, Shapes & Affirmations",
@@ -61,7 +64,17 @@ export default function SeriesShelf() {
       {BOOKS.map((b) => (
         <li key={b.title} className="flex flex-col rounded-3xl bg-white p-5 shadow-soft ring-1 ring-charcoal/5">
           <div className="mx-auto w-40">
-            {b.art ? (
+            {b.cover ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={b.cover.src}
+                alt={b.cover.alt}
+                loading="lazy"
+                width={700}
+                height={906}
+                className="aspect-[8.5/11] w-full rounded-r-md rounded-l-sm bg-white object-cover shadow-book"
+              />
+            ) : b.art ? (
               <PlaceholderCover title={b.title} art={b.art} />
             ) : (
               <SmartImage

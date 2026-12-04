@@ -23,7 +23,34 @@ export function storageUrl(bucket: string, path: string) {
 
 export const SAMPLER_PDF_URL =
   process.env.NEXT_PUBLIC_SAMPLER_PDF_URL ||
-  storageUrl("printables", "sades-world-abc-sampler.pdf");
+  storageUrl("printables", "sades-world-123-sampler.pdf");
+
+/** The free sampler: the first five pages of the Sade's World 123 printable. */
+export const SAMPLER = {
+  book: "Sade's World 123",
+  pages: 5,
+  contents: "the title page, a how-to-count guide, and numbers 1, 2 and 3 to count, color and trace",
+};
+
+const local123 = (n: number, alt: string): PreviewImage => ({
+  id: `sades-world-123-page-${n}`,
+  label: `Number ${n}`,
+  alt,
+  src: `/books/sades-world-123-page-${n}.png`,
+  fallback: `/books/sades-world-123-page-${n}.png`,
+});
+
+/** Pages from the free sampler, shown on the freebies page. */
+export const SAMPLER_PAGES: PreviewImage[] = [
+  local123(1, "Sampler page: number 1, count and color one smiling sun, then trace the 1"),
+  local123(2, "Sampler page: number 2, count and color two puppies, then trace the 2"),
+  local123(3, "Sampler page: number 3, count and color three dinosaurs, then trace the 3"),
+];
+
+export const COVER_123 = {
+  src: "/books/sades-world-123-cover.webp",
+  alt: "Cover of Sade's World 123: Numbers & Counting, with Sade, a bunny and 1-2-3 blocks",
+};
 
 export type PreviewImage = {
   id: string;

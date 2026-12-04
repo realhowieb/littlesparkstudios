@@ -1,9 +1,9 @@
-import { Award, FileText, Printer } from "lucide-react";
+import { BookOpen, FileText, Printer } from "lucide-react";
 import FreebieSignupForm from "./FreebieSignupForm";
 
 const INCLUDED = [
-  { icon: FileText, text: "Letters A, B & C coloring sheets" },
-  { icon: Award, text: "A printable Junior Artist Certificate" },
+  { icon: FileText, text: "Numbers 1, 2 & 3: count, color and trace" },
+  { icon: BookOpen, text: "A \u201cLet's count with Sade\u201d guide for grown-ups" },
   { icon: Printer, text: '8.5" x 11" print-ready PDF' },
 ];
 
@@ -15,9 +15,9 @@ export default function FreebiesBlock({ source }: { source: string }) {
         <p className="inline-flex rounded-full bg-white px-3 py-1 font-display text-sm font-semibold text-rose-600 ring-1 ring-coral/30">
           Free Printable Club
         </p>
-        <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Get the free 4-page ABC Sampler Pack</h2>
+        <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Get the free 5-page 123 Sampler Pack</h2>
         <p className="mt-3 text-lg text-muted">
-          Try Sade&apos;s World at home tonight. Print, color, and hand over a certificate for a job well done.
+          Try the next Sade&apos;s World book at home tonight, before it&apos;s out: say the number, count the pictures, color them in and trace.
         </p>
         <ul className="mt-5 space-y-2.5">
           {INCLUDED.map(({ icon: Icon, text }) => (

@@ -109,11 +109,11 @@ const FAQS: Faq[] = [
   },
   {
     q: "Is there a free sample I can try first?",
-    plain: "Yes. Join the free Printable Club to download a 4-page sampler with Letters A–C and a Junior Artist Certificate.",
+    plain: "Yes. Join the free Printable Club to download a free 5-page sampler from the next book in the series, Sade's World 123: numbers 1–3 to count, color and trace.",
     a: (
       <p>
-        Yes. Join the free Printable Club to download a 4-page sampler with Letters A–C and a Junior Artist
-        Certificate.{" "}
+        Yes. Join the free Printable Club to download a free 5-page sampler from the next book in the series,
+        Sade&apos;s World 123: numbers 1–3 to count, color and trace.{" "}
         <Link href="/freebies" className="font-semibold text-sky-700 underline">
           Get the free pages
         </Link>
