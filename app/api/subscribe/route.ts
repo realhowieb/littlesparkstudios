@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase";
+import { sendSamplerEmail } from "@/lib/email";
+import { recordEvent } from "@/lib/events";
 import { SAMPLER_PDF_URL } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -74,8 +76,15 @@ export async function POST(req: Request) {
     }
   }
 
+  if (!duplicate) recordEvent("signup");
+  const emailStatus = isFreebie && SAMPLER_PDF_URL
+    ? await sendSamplerEmail(email, firstName, SAMPLER_PDF_URL)
+    : undefined;
+  if (emailStatus) console.info(JSON.stringify({ metric: "littlespark_email", status: emailStatus }));
+
   return NextResponse.json({
     ok: true,
+    emailStatus,
     duplicate,
     downloadUrl: isFreebie && SAMPLER_PDF_URL ? SAMPLER_PDF_URL : undefined,
   });

@@ -68,7 +68,7 @@ export default function LookInsideModal({ pages = SAMPLE_PAGES, heading = "Look 
         <Search className="h-5 w-5 text-sky" aria-hidden="true" />
         {heading}
       </h3>
-      <ul className="grid grid-cols-4 gap-2.5 sm:gap-3">
+      <ul className="grid grid-cols-3 gap-2.5 sm:gap-3">
         {pages.map((p, i) => (
           <li key={p.id}>
             <button

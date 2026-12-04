@@ -47,6 +47,10 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-charcoal/5">
+        <nav aria-label="Legal" className="mx-auto flex max-w-6xl gap-5 px-4 pt-6 text-sm sm:px-6">
+          <Link href="/privacy" className="underline">Privacy Policy</Link>
+          <Link href="/terms" className="underline">Terms &amp; Printable Use</Link>
+        </nav>
         <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted sm:px-6">
           © {new Date().getFullYear()} Little Spark Studios. Book purchases are
           completed on Amazon.com.

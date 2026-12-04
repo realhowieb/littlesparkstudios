@@ -37,8 +37,7 @@ const INSIDE = [
   "All 26 letters, from A to Z",
   "A positive, kid-friendly word for every letter",
   "Big, bold illustrations made for crayons and markers",
-  "Tracing practice to build early handwriting",
-  "Single-sided pages, so nothing bleeds through",
+  "Single-sided illustrations with blank backs",
   "Large 8.5\" x 11\" pages that are easy to display",
 ];
 
@@ -58,7 +57,7 @@ const FAQS: Faq[] = [
   {
     q: "What coloring tools do you recommend?",
     plain:
-      "For ages 2–3, chunky crayons or washable markers are easiest to grip. Ages 4–6 love colored pencils, twistable crayons and dot markers. Because pages are single-sided, markers won't ruin the next picture.",
+      "For ages 2–3, chunky crayons or washable markers are easiest to grip. Ages 4–6 love colored pencils, twistable crayons and dot markers. Place scrap paper behind the coloring page when using markers.",
     a: (
       <ul className="list-disc space-y-1 pl-5">
         <li>
@@ -67,18 +66,18 @@ const FAQS: Faq[] = [
         <li>
           <strong className="text-charcoal">Ages 4–6:</strong> colored pencils, twistable crayons and dot markers.
         </li>
-        <li>Pages are single-sided, so markers won&apos;t ruin the next picture.</li>
+        <li>Use a protective sheet behind the page when coloring with markers.</li>
       </ul>
     ),
   },
   {
     q: "What ages is it for?",
     plain:
-      "It's designed for ages 2–6: toddlers enjoy the big pictures, while preschoolers and kindergarteners practice letter sounds and tracing.",
+      "It's designed for ages 2–6: toddlers enjoy the big pictures, while preschoolers and kindergarteners practice letter sounds and new words.",
     a: (
       <p>
         It&apos;s designed for ages 2–6. Toddlers enjoy the big pictures, while preschoolers and kindergarteners
-        practice letter sounds, new words and tracing.
+        practice letter sounds and new words.
       </p>
     ),
   },
@@ -110,10 +109,10 @@ const FAQS: Faq[] = [
   },
   {
     q: "Is there a free sample I can try first?",
-    plain: "Yes. Join the free Printable Club to download a 3-page sampler with Letters A–C and a Junior Artist Certificate.",
+    plain: "Yes. Join the free Printable Club to download a 4-page sampler with Letters A–C and a Junior Artist Certificate.",
     a: (
       <p>
-        Yes. Join the free Printable Club to download a 3-page sampler with Letters A–C and a Junior Artist
+        Yes. Join the free Printable Club to download a 4-page sampler with Letters A–C and a Junior Artist
         Certificate.{" "}
         <Link href="/freebies" className="font-semibold text-sky-700 underline">
           Get the free pages
@@ -191,7 +190,7 @@ export default function BookPage() {
               href="/freebies"
               className="inline-flex items-center justify-center rounded-full border-2 border-charcoal/15 bg-white px-7 py-3 font-display text-lg font-semibold hover:border-coral"
             >
-              Try 3 free pages
+              Try the free sampler
             </Link>
           </div>
         </div>

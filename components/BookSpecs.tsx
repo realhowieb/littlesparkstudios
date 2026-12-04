@@ -10,7 +10,7 @@ const SPECS = [
   {
     icon: BookOpen,
     title: "Single-Sided Pages",
-    text: "No marker or crayon bleed-through onto the next picture.",
+    text: "Blank backs help protect the next coloring picture. Use a protective sheet with markers.",
     tint: "bg-coral/15 text-rose-600",
   },
   {

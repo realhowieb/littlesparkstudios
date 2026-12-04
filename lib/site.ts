@@ -12,7 +12,7 @@ export const LITTLESPARK_URL =
 
 export const SITE_URL = trimSlash(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000");
 
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "BookHSF@hsfinest.com";
 
 export const SITE_NAME = "Little Spark Studios";
 
@@ -51,9 +51,8 @@ export const COVER = preview(
 
 export const SAMPLE_PAGES: PreviewImage[] = [
   preview("page-a", "Letter A", "Sample page: a big letter A with an apple to color"),
-  preview("page-b", "Letter B", "Sample page: a big letter B with a butterfly to color"),
-  preview("page-c", "Letter C", "Sample page: a big letter C with a cat to color"),
-  preview("tracing", "Tracing", "Sample tracing sheet with dotted letters on handwriting lines"),
+  preview("page-b", "Letter B", "Sample page: Sade with a friendly bunny to color"),
+  preview("page-c", "Letter C", "Sample page: Sade beside a giant cupcake to color"),
 ];
 
 export const BOOK = {

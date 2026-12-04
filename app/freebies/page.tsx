@@ -7,7 +7,7 @@ import { SAMPLE_PAGES } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Free Printables",
   description:
-    "Download a free 3-page Sade's World ABC Sampler Pack: Letters A–C coloring sheets and a Junior Artist Certificate, print-ready at 8.5 x 11.",
+    "Download a free 4-page Sade's World ABC Sampler Pack: Letters A–C coloring sheets and a Junior Artist Certificate, print-ready at 8.5 x 11.",
   alternates: { canonical: "/freebies" },
 };
 

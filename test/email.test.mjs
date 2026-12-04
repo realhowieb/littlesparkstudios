@@ -1,0 +1,11 @@
+import { test, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { samplerEmail, sendSamplerEmail } from '../lib/email.ts';
+import { validClientEvent } from '../lib/events.ts';
+const key = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM_EMAIL;
+afterEach(() => { if(key === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY=key; if(from === undefined) delete process.env.RESEND_FROM_EMAIL; else process.env.RESEND_FROM_EMAIL=from; });
+test('email escapes untrusted names and includes a plain-text download',()=>{ const m=samplerEmail('<img src=x onerror=alert(1)>','https://example.com/sampler.pdf'); assert.ok(!m.html.includes('<img')); assert.ok(m.html.includes('&lt;img')); assert.ok(m.text.includes('https://example.com/sampler.pdf')); });
+test('missing configuration does not attempt a send',async()=>{ delete process.env.RESEND_API_KEY; let sent=false; assert.equal(await sendSamplerEmail('a@example.com','A','https://example.com/a.pdf',async()=>{sent=true;}),'unavailable');assert.equal(sent,false); });
+test('provider timeout does not throw or block the download',async()=>{ process.env.RESEND_API_KEY='test';process.env.RESEND_FROM_EMAIL='hello@example.com';assert.equal(await sendSamplerEmail('a@example.com','A','https://example.com/a.pdf',async()=>{throw Error('timeout')}),'failed'); });
+test('provider acceptance and idempotency headers are checked',async()=>{ process.env.RESEND_API_KEY='test';process.env.RESEND_FROM_EMAIL='hello@example.com';let keys=[]; const fake=async(url,opts)=>{assert.equal(url,'https://api.resend.com/emails');keys.push(opts.headers['Idempotency-Key']);assert.equal(JSON.parse(opts.body).to[0],'a@example.com');return new Response(JSON.stringify({id:'msg-1'}),{status:200})};assert.equal(await sendSamplerEmail('a@example.com','A','https://example.com/a.pdf',fake),'sent');await sendSamplerEmail('a@example.com','A','https://example.com/a.pdf',fake);assert.equal(keys[0],keys[1]);assert.ok(!keys[0].includes('@')); });
+test('untrusted clients cannot spoof signup counts or arbitrary events',()=>{ assert.equal(validClientEvent('signup'),false);assert.equal(validClientEvent({email:'a@example.com'}),false);assert.equal(validClientEvent('sampler_download'),true); });

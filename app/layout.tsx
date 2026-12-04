@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Plus_Jakarta_Sans } from "next/font/google";
 import Header from "@/components/Header";
+import EventTracking from "@/components/EventTracking";
 import Footer from "@/components/Footer";
 import MobileBuyBar from "@/components/MobileBuyBar";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <EventTracking />
         <Header />
         <main id="main">{children}</main>
         <Footer />
