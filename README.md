@@ -11,7 +11,7 @@ Built with Next.js (App Router, TypeScript), Tailwind CSS 4, Supabase and lucide
 | --- | --- |
 | `/` | Hero, featured book with "Look Inside", the series shelf, the free sampler sign-up, the LittleSpark banner, and the creators |
 | `/books/sades-world-abc` | Book page with OpenGraph tags, `Book` + `FAQPage` JSON-LD, and an FAQ |
-| `/freebies` | Free 3-page sampler pack sign-up |
+| `/freebies` | Free 4-page sampler pack sign-up |
 | `/studio` | Bridge to the LittleSpark app |
 | `/about` | About Howard Brown and Sade C. Niweigha-Brown |
 | `POST /api/subscribe` | Validates the form and saves the sign-up to Supabase `subscribers` |
@@ -46,8 +46,8 @@ render.yaml                     Render web service
    - row level security that lets the public key **insert only**, never read;
    - two public buckets, `printables` and `book-previews`.
 2. Upload these files:
-   - `printables/sades-world-abc-sampler.pdf`: the 3-page pack (Letters A–C and the Junior Artist Certificate).
-   - `book-previews/cover.png`, `page-a.png`, `page-b.png`, `page-c.png`, `tracing.png`: about 1700 × 2200 px, US Letter shape.
+   - `printables/sades-world-abc-sampler.pdf`: the 4-page pack (Letters A–C and the Junior Artist Certificate).
+   - `book-previews/cover.png`, `page-a.png`, `page-b.png`, `page-c.png`: 850 × 1100 px for page previews, US Letter shape.
 
    The site shows its built-in placeholders until each image is uploaded.
 3. View sign-ups in Table Editor → `subscribers`. The `source` column says which form was used:
@@ -87,3 +87,42 @@ Domains: add `littlespark.hsfinest.com` to this service, and in DNS for hsfinest
 
 - The about-page story (`components/AboutCreators.tsx`) and the FAQ answers (`app/books/sades-world-abc/page.tsx`) are starter copy. Make them match the real book and your story.
 - The sign-up shows a welcome message and download button right away. Sending a welcome email needs an email service (for example, Supabase Auth emails or Resend), which isn't wired up yet.
+
+
+## Printable pack, requested email, and activity counts
+
+The free PDF has **four pages**: A, B, C, plus a Junior Artist Certificate.
+The shipped book has no tracing pages; the store previews only A–C.
+
+Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in the Render service environment.
+Use an existing Resend key and sender from a verified domain. Never add secrets
+to Git or any `NEXT_PUBLIC_` variable. The welcome email only delivers the
+requested pack; it does not advertise products or enroll the requester in a
+marketing list. Notify Me requests are saved for the requested book notice.
+Review separate consent and unsubscribe requirements before sending marketing.
+
+`emailStatus` is `sent` only when Resend accepts a send with a message ID; this
+is not proof of inbox delivery. Missing configuration, provider errors, and
+timeouts leave the on-page PDF available. Repeat requests use a hashed daily
+idempotency key to reduce duplicate sends.
+
+Privacy and printable-use pages are at `/privacy` and `/terms`. Keep the stated
+contact address and actual service-provider behavior current.
+
+### Read the counts
+
+In Render → littlesparkstudios → Logs, filter for `"metric":"littlespark"`.
+Each JSON line has one event: `signup` (new subscriber/form combination),
+`sampler_download` (download-button click), or `amazon_click` (Amazon-link click).
+Count matching lines over the same time window. `littlespark_email` records only
+the email status, never an address or name. These are operational log counts,
+not a permanent analytics dashboard. Retention depends on the Render plan.
+Clicks do not prove downloads completed or books were purchased.
+
+Browser events are cookie-free, contain no user identifier and respect Do Not
+Track and Global Privacy Control. The endpoint accepts only the two click-event
+names, checks same-origin requests and rate-limits in memory. Counts are
+best-effort and can include repeat clicks, bots, or be missed by blocked requests.
+
+Validation: `npm run typecheck`, `npm run build`, and
+`node --experimental-strip-types --test test/email.test.mjs` (Node 22.18+).

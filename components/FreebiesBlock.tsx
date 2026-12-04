@@ -15,7 +15,7 @@ export default function FreebiesBlock({ source }: { source: string }) {
         <p className="inline-flex rounded-full bg-white px-3 py-1 font-display text-sm font-semibold text-rose-600 ring-1 ring-coral/30">
           Free Printable Club
         </p>
-        <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Get the free 3-page ABC Sampler Pack</h2>
+        <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Get the free 4-page ABC Sampler Pack</h2>
         <p className="mt-3 text-lg text-muted">
           Try Sade&apos;s World at home tonight. Print, color, and hand over a certificate for a job well done.
         </p>

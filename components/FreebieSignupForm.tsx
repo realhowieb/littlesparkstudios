@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import { ArrowRight, Download, Loader2, PartyPopper, Bell } from "lucide-react";
 
@@ -14,7 +15,7 @@ type Props = {
   tone?: "light" | "dark";
 };
 
-type Result = { downloadUrl?: string; duplicate?: boolean; firstName?: string };
+type Result = { downloadUrl?: string; duplicate?: boolean; firstName?: string; emailStatus?: "sent" | "unavailable" | "failed" };
 
 export default function FreebieSignupForm({ source, variant = "freebie", bookTitle, tone = "dark" }: Props) {
   const id = useId();
@@ -49,7 +50,7 @@ export default function FreebieSignupForm({ source, variant = "freebie", bookTit
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong. Please try again.");
-      setResult({ downloadUrl: data.downloadUrl, duplicate: data.duplicate, firstName });
+      setResult({ downloadUrl: data.downloadUrl, duplicate: data.duplicate, firstName, emailStatus: data.emailStatus });
       setStatus("done");
     } catch (err) {
       setStatus("error");
@@ -80,10 +81,14 @@ export default function FreebieSignupForm({ source, variant = "freebie", bookTit
         ) : (
           <>
             <p className="mt-2 text-muted">
-              Your 3-page Sade&apos;s World ABC Sampler Pack is ready. Print it at 100% scale on US Letter paper.
+              Your 4-page Sade&apos;s World ABC Sampler Pack is ready. Print it at 100% scale on US Letter paper.
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              {result.emailStatus === "sent" ? "A copy of the link has also been sent to your email. Check spam if needed." : "Your download is available here. Email delivery is unavailable right now."}
             </p>
             {result.downloadUrl ? (
               <a
+                data-event="sampler_download"
                 href={result.downloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -94,7 +99,7 @@ export default function FreebieSignupForm({ source, variant = "freebie", bookTit
                 Download the free PDF
               </a>
             ) : (
-              <p className="mt-3 text-sm text-muted">The download link is on its way to your inbox.</p>
+              <p className="mt-3 text-sm text-muted">The download is temporarily unavailable. Please try again later.</p>
             )}
           </>
         )}
@@ -165,7 +170,9 @@ export default function FreebieSignupForm({ source, variant = "freebie", bookTit
         </p>
       )}
       <p id={`${id}-note`} className={`text-xs ${muted}`}>
-        No spam, ever. Only new printables and book news from Little Spark Studios.
+        For parents, caregivers and educators. Enter an adult’s email address only.
+        {variant === "freebie" ? " We use it to deliver your requested sampler, without signing you up for marketing." : " We use it for the book notification you request."}{" "}
+        <Link href="/privacy" className="underline">Privacy Policy</Link> · <Link href="/terms" className="underline">Printable use</Link>
       </p>
     </form>
   );
