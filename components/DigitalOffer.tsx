@@ -1,11 +1,14 @@
+import CheckoutButton from "./CheckoutButton";
+import { checkoutReady } from "@/lib/payments";
 import Image from "next/image";
 import Link from "next/link";
 import NotifyMeButton from "./NotifyMeButton";
 import { BUNDLE_PRICE, DIGITAL_PRICE, CATALOG } from "@/lib/catalog";
 
 export default function DigitalOffer() {
+  const ready = checkoutReady();
   return <section id="digital-bundle" aria-labelledby="digital-bundle-title" className="mt-10 rounded-3xl bg-ivory p-6 ring-1 ring-charcoal/10 sm:p-8">
-    <p className="font-semibold text-rose-600">Three-book digital collection · Sales opening soon</p>
+    <p className="font-semibold text-rose-600">Three-book digital collection{ready ? " · Ready to print" : " · Sales opening soon"}</p>
     <h2 id="digital-bundle-title" className="mt-2 text-2xl font-semibold sm:text-3xl">All three adventures. One printable bundle.</h2>
     <div className="mt-6 grid gap-8 md:grid-cols-2 md:items-center">
       <div className="grid grid-cols-3 items-start gap-3 sm:gap-5">
@@ -26,10 +29,11 @@ export default function DigitalOffer() {
         <p className="mt-4 text-muted">Print at home on 8.5 × 11-inch paper, single-sided. Color covers are optional. For personal and classroom use; please do not resell or share the files online.</p>
       </div>
     </div>
-    <p className="mt-6 text-muted">The printable collection is prepared. Purchases will open when checkout is connected. In the meantime, explore the free sampler or request one launch email.</p>
+    <p className="mt-6 text-muted">{ready ? "Choose a book or the whole collection. Your digital download will be available after payment and emailed to you. No physical book is shipped." : "The printable collection is prepared. Purchases will open when checkout is connected. In the meantime, explore the free sampler or request one launch email."}</p>
     <div className="mt-5 flex flex-wrap items-center gap-4">
       <Link href="/freebies" className="rounded-full bg-sunflower px-5 py-3 font-semibold">Try the free sampler</Link>
-      <NotifyMeButton bookTitle="the Sade's World digital collection" source="notify-digital-collection" />
+      {ready ? <CheckoutButton product="bundle">Get all three · {BUNDLE_PRICE}</CheckoutButton> : <NotifyMeButton bookTitle="the Sade's World digital collection" source="notify-digital-collection" />}
     </div>
+    {ready && <div className="mt-6 grid gap-4 sm:grid-cols-3">{([{id:"abc",label:"ABC"},{id:"numbers",label:"Numbers & Counting"},{id:"colors",label:"Colors, Shapes & Affirmations"}] as const).map(p=><CheckoutButton key={p.id} product={p.id}>{p.label} · {DIGITAL_PRICE}</CheckoutButton>)}</div>}
   </section>;
 }

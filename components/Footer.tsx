@@ -52,8 +52,7 @@ export default function Footer() {
           <Link href="/terms" className="underline">Terms &amp; Printable Use</Link>
         </nav>
         <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted sm:px-6">
-          © {new Date().getFullYear()} Little Spark Studios. Book purchases are
-          completed on Amazon.com.
+          © {new Date().getFullYear()} Little Spark Studios. Paperbacks are sold on Amazon; digital editions use secure Stripe checkout when available.
         </p>
       </div>
     </footer>

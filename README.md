@@ -135,3 +135,8 @@ Validation: `npm run typecheck`, `npm run build`, and
 The current free offer is the **six-page Collection Sampler**: welcome, ABC letter A, number 3, Green, rectangle tracing/matching, and a Color & Kindness certificate. Its PDF ships in `public/printables/sades-world-three-book-sampler.pdf`, so deployment includes the actual download. Real previews ship in `public/books`. The earlier Supabase sampler PDFs remain available to existing recipients.
 
 `SAMPLER_PDF_URL` now uses `NEXT_PUBLIC_SITE_URL` plus the collection path. The legacy `NEXT_PUBLIC_SAMPLER_PDF_URL` override no longer selects this new pack. Resend remains a one-time requested delivery; idempotency includes the download URL to allow a revised pack on the same day. `sent` means provider acceptance, not confirmed inbox delivery.
+
+
+## Digital checkout
+
+Stripe-hosted one-time checkout and private Supabase download delivery are implemented behind `DIGITAL_CHECKOUT_ENABLED`. Follow [the checkout runbook](docs/digital-checkout.md) for secrets, private uploads, webhook registration and sandbox validation. The store continues showing launch notifications until every required server setting is present and checkout is explicitly enabled. Full paid books must never be committed to this repository.
