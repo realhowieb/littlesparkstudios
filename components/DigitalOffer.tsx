@@ -1,16 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
 import NotifyMeButton from "./NotifyMeButton";
-import { BUNDLE_PRICE, DIGITAL_PRICE } from "@/lib/catalog";
+import { BUNDLE_PRICE, DIGITAL_PRICE, CATALOG } from "@/lib/catalog";
 
 export default function DigitalOffer() {
-  return <div className="mt-10 rounded-3xl bg-ivory p-6 ring-1 ring-charcoal/10 sm:p-8">
-    <p className="font-semibold text-rose-600">Digital editions coming soon</p>
-    <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">The whole Sade&apos;s World collection, at home</h2>
-    <p className="mt-3 max-w-2xl text-lg text-muted">Printable PDFs will be {DIGITAL_PRICE} per book, or {BUNDLE_PRICE} for all three. The ABC, Numbers &amp; Counting, and Colors, Shapes &amp; Affirmations bundle is for personal and classroom use.</p>
-    <p className="mt-3 text-muted">Digital checkout is not open yet. Try the free collection sampler today, or request one email when digital editions are available.</p>
+  return <section id="digital-bundle" aria-labelledby="digital-bundle-title" className="mt-10 rounded-3xl bg-ivory p-6 ring-1 ring-charcoal/10 sm:p-8">
+    <p className="font-semibold text-rose-600">Three-book digital collection · Sales opening soon</p>
+    <h2 id="digital-bundle-title" className="mt-2 text-2xl font-semibold sm:text-3xl">All three adventures. One printable bundle.</h2>
+    <div className="mt-6 grid gap-8 md:grid-cols-2 md:items-center">
+      <div className="grid grid-cols-3 items-start gap-3 sm:gap-5">
+        {CATALOG.map(book => <div key={book.slug}>
+          <Image src={book.cover} alt={`${book.title} cover`} width={255} height={330} className="h-auto w-full rounded-lg shadow-md" />
+          <p className="mt-3 text-sm font-semibold">{book.title}</p>
+        </div>)}
+      </div>
+      <div>
+        <p className="text-3xl font-bold">{BUNDLE_PRICE}<span className="ml-2 text-base font-normal text-muted">for all three digital books</span></p>
+        <p className="mt-2 text-muted">Individual printable editions: {DIGITAL_PRICE} each.</p>
+        <ul className="mt-4 list-disc space-y-2 pl-5">
+          <li>66 activities: 26 alphabet, 20 counting, and 20 colors, shapes and affirmations</li>
+          <li>Three celebration certificates and matching color covers</li>
+          <li>One bookmarked, 78-page PDF plus a separate PDF for each book</li>
+          <li>A printing guide with activity page ranges</li>
+        </ul>
+        <p className="mt-4 text-muted">Print at home on 8.5 × 11-inch paper, single-sided. Color covers are optional. For personal and classroom use; please do not resell or share the files online.</p>
+      </div>
+    </div>
+    <p className="mt-6 text-muted">The printable collection is prepared. Purchases will open when checkout is connected. In the meantime, explore the free sampler or request one launch email.</p>
     <div className="mt-5 flex flex-wrap items-center gap-4">
       <Link href="/freebies" className="rounded-full bg-sunflower px-5 py-3 font-semibold">Try the free sampler</Link>
       <NotifyMeButton bookTitle="the Sade's World digital collection" source="notify-digital-collection" />
     </div>
-  </div>;
+  </section>;
 }
