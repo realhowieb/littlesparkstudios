@@ -81,7 +81,7 @@ export default function FreebieSignupForm({ source, variant = "freebie", bookTit
         ) : (
           <>
             <p className="mt-2 text-muted">
-              Your 5-page Sade&apos;s World 123 Sampler Pack is ready. Print it at 100% scale on US Letter paper.
+              Your 6-page Sade&apos;s World Collection Sampler is ready. Print it at 100% scale on US Letter paper.
             </p>
             <p className="mt-2 text-sm text-muted">
               {result.emailStatus === "sent" ? "A copy of the link has also been sent to your email. Check spam if needed." : "Your download is available here. Email delivery is unavailable right now."}

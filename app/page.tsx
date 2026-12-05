@@ -4,6 +4,7 @@ import AmazonButton from "@/components/AmazonButton";
 import BookCover from "@/components/BookCover";
 import BookSpecs from "@/components/BookSpecs";
 import LookInsideModal from "@/components/LookInsideModal";
+import DigitalOffer from "@/components/DigitalOffer";
 import SeriesShelf from "@/components/SeriesShelf";
 import FreebiesBlock from "@/components/FreebiesBlock";
 import StudioBanner from "@/components/StudioBanner";
@@ -36,7 +37,7 @@ export default function HomePage() {
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
               Discover <strong className="text-charcoal">Sade&apos;s World ABC</strong>—a joyful,
               confidence-building coloring and early-learning adventure created to help little learners
-              master their letters through art and play.
+              explore letters, numbers, colors and kind words through art and play. Try the growing Sade&apos;s World collection with our free sampler.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <AmazonButton size="lg">Order on Amazon</AmazonButton>
@@ -86,6 +87,7 @@ export default function HomePage() {
         intro="One growing shelf of books that build letters, numbers and big feelings, one page at a time."
       >
         <SeriesShelf />
+        <DigitalOffer />
       </Section>
 
       {/* Freebies */}
