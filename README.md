@@ -127,3 +127,11 @@ best-effort and can include repeat clicks, bots, or be missed by blocked request
 
 Validation: `npm run typecheck`, `npm run build`, and
 `node --experimental-strip-types --test test/email.test.mjs` (Node 22.18+).
+
+## Three-book collection update
+
+`/books` lists the collection; `/books/sades-world-123` and `/books/sades-world-colors` provide real covers, page previews and requested-release notifications. The 123 paperback is in review; Colors is coming soon. Digital editions are prepared at $4.99 each and $9.99 for the three-book bundle, with no checkout or full-book public downloads enabled.
+
+The current free offer is the **six-page Collection Sampler**: welcome, ABC letter A, number 3, Green, rectangle tracing/matching, and a Color & Kindness certificate. Its PDF ships in `public/printables/sades-world-three-book-sampler.pdf`, so deployment includes the actual download. Real previews ship in `public/books`. The earlier Supabase sampler PDFs remain available to existing recipients.
+
+`SAMPLER_PDF_URL` now uses `NEXT_PUBLIC_SITE_URL` plus the collection path. The legacy `NEXT_PUBLIC_SAMPLER_PDF_URL` override no longer selects this new pack. Resend remains a one-time requested delivery; idempotency includes the download URL to allow a revised pack on the same day. `sent` means provider acceptance, not confirmed inbox delivery.

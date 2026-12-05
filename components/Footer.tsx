@@ -26,7 +26,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-base font-semibold">Get the book</h2>
+          <h2 className="font-display text-base font-semibold">Books & printables</h2>
           <ul className="mt-3 space-y-2 text-muted">
             <li>
               <a href={AMAZON_URL} target="_blank" rel="noopener noreferrer" className="hover:text-charcoal">

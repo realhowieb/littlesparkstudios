@@ -7,7 +7,7 @@ import { SAMPLER_PAGES } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Free Printables",
   description:
-    "Download a free 5-page Sade's World 123 Sampler Pack: numbers 1–3 to count, color and trace, plus a how-to-count guide, print-ready at 8.5 x 11.",
+    "Download the free 6-page Sade's World Collection Sampler: ABC, counting, colors, shapes and a certificate. Print at home on US Letter paper.",
   alternates: { canonical: "/freebies" },
 };
 
@@ -17,7 +17,7 @@ export default function FreebiesPage() {
       <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-16">
         <FreebiesBlock source="freebies-page" />
       </div>
-      <Section eyebrow="A peek at the pages" title="What your little learner will count and color">
+      <Section eyebrow="A peek at the pages" title="A little of every adventure">
         <div className="max-w-2xl">
           <LookInsideModal pages={SAMPLER_PAGES} heading="Sampler pages" />
         </div>

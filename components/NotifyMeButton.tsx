@@ -49,7 +49,7 @@ export default function NotifyMeButton({ bookTitle, source }: { bookTitle: strin
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="mb-5 mt-2 text-muted">Be the first to know when it lands on Amazon.</p>
+            <p className="mb-5 mt-2 text-muted">Get one email when this edition is available.</p>
             <FreebieSignupForm variant="notify" source={source} bookTitle={bookTitle} />
           </div>
         )}

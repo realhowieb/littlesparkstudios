@@ -10,7 +10,7 @@ export const AMAZON_URL =
 export const LITTLESPARK_URL =
   process.env.NEXT_PUBLIC_LITTLESPARK_URL || "https://littlespark.onrender.com";
 
-export const SITE_URL = trimSlash(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000");
+export const SITE_URL = trimSlash(process.env.NEXT_PUBLIC_SITE_URL || "https://littlespark.hsfinest.com");
 
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "BookHSF@hsfinest.com";
 
@@ -21,30 +21,22 @@ export function storageUrl(bucket: string, path: string) {
   return SUPABASE_URL ? `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}` : "";
 }
 
-export const SAMPLER_PDF_URL =
-  process.env.NEXT_PUBLIC_SAMPLER_PDF_URL ||
-  storageUrl("printables", "sades-world-123-sampler.pdf");
-
-/** The free sampler: the first five pages of the Sade's World 123 printable. */
+export const SAMPLER_PDF_PATH = "/printables/sades-world-three-book-sampler.pdf";
+// Ship the sampler with the site so every deployment includes the actual file.
+// The legacy 123-only URL override intentionally does not select this collection pack.
+export const SAMPLER_PDF_URL = `${SITE_URL}${SAMPLER_PDF_PATH}`;
 export const SAMPLER = {
-  book: "Sade's World 123",
-  pages: 5,
-  contents: "the title page, a how-to-count guide, and numbers 1, 2 and 3 to count, color and trace",
+  book: "Sade's World Collection", pages: 6,
+  contents: "a welcome guide, letter A, number 3, a green coloring activity, shape tracing and a certificate",
 };
-
-const local123 = (n: number, alt: string): PreviewImage => ({
-  id: `sades-world-123-page-${n}`,
-  label: `Number ${n}`,
-  alt,
-  src: `/books/sades-world-123-page-${n}.png`,
-  fallback: `/books/sades-world-123-page-${n}.png`,
+const localSample = (id: string, label: string, alt: string): PreviewImage => ({
+  id, label, alt, src: `/books/${id}.png`, fallback: `/books/${id}.png`,
 });
-
-/** Pages from the free sampler, shown on the freebies page. */
 export const SAMPLER_PAGES: PreviewImage[] = [
-  local123(1, "Sampler page: number 1, count and color one smiling sun, then trace the 1"),
-  local123(2, "Sampler page: number 2, count and color two puppies, then trace the 2"),
-  local123(3, "Sampler page: number 3, count and color three dinosaurs, then trace the 3"),
+  localSample("abc-a", "ABC: Letter A", "Letter A with an apple to color"),
+  localSample("sades-world-123-page-3", "123: Number 3", "Count and trace three with dinosaurs"),
+  localSample("colors-green", "Colors: Green", "Sade waters a seedling beside a frog"),
+  localSample("colors-shape", "Shapes: Rectangle", "Trace and match rectangles"),
 ];
 
 export const COVER_123 = {
@@ -66,8 +58,8 @@ const preview = (id: string, label: string, alt: string): PreviewImage => ({
   id,
   label,
   alt,
-  src: storageUrl("book-previews", `${id}.png`),
-  fallback: `/previews/${id}.svg`,
+  src: id === "cover" ? "/books/sades-world-abc-cover.png" : `/books/abc-${id.slice(-1)}.png`,
+  fallback: id === "cover" ? "/books/sades-world-abc-cover.png" : `/books/abc-${id.slice(-1)}.png`,
 });
 
 export const COVER = preview(
@@ -95,7 +87,7 @@ export const BOOK = {
 };
 
 export const NAV = [
-  { href: "/books/sades-world-abc", label: "Books" },
+  { href: "/books", label: "Books" },
   { href: "/freebies", label: "Free Printables" },
   { href: "/studio", label: "LittleSpark Studio" },
   { href: "/about", label: "About" },
