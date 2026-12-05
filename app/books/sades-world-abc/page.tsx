@@ -1,3 +1,4 @@
+import DigitalBookPurchase from "@/components/DigitalBookPurchase";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -185,6 +186,7 @@ export default function BookPage() {
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <AmazonButton size="lg">Buy on Amazon</AmazonButton>
+            <DigitalBookPurchase slug="sades-world-abc" />
             <Link
               href="/freebies"
               className="inline-flex items-center justify-center rounded-full border-2 border-charcoal/15 bg-white px-7 py-3 font-display text-lg font-semibold hover:border-coral"

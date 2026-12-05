@@ -1,3 +1,4 @@
+import DigitalBookPurchase from "./DigitalBookPurchase";
 import Link from "next/link";
 import AmazonButton from "./AmazonButton";
 import { CATALOG } from "@/lib/catalog";
@@ -17,6 +18,7 @@ export default function SeriesShelf() {
           <p className="mt-3 text-sm text-muted">Ages {book.ages} · 8.5 × 11 inches</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             {book.slug === "sades-world-abc" && <AmazonButton size="sm" />}
+            <DigitalBookPurchase slug={book.slug} />
             <Link href={`/books/${book.slug}`} className="rounded-full border border-charcoal/20 px-4 py-2 font-semibold hover:border-coral">Look inside</Link>
           </div>
         </li>
