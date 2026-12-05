@@ -39,3 +39,5 @@ Use Stripe test credentials and a matching test webhook before switching to live
 Downloads recheck the Stripe payment and current refund/dispute status on each request. The success page also verifies payment and offers immediate access, independent of email delays. Session IDs and signed links grant access; do not log or share them. No customer payment data or email is added to marketing signup tables.
 
 In-memory checkout rate limiting is a best-effort single-instance abuse control. Use an external limiter before scaling beyond one instance.
+
+`DIGITAL_CHECKOUT_ENABLED=preview` permits checkout-session creation for review but keeps purchase buttons hidden. Session creation verifies the selected private file is accessible before allowing payment. Preview is not an access-control boundary: all payments still use Stripe and all downloads still require confirmed payment. Switch to `true` only after the merchant completes delivery verification.

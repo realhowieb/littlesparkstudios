@@ -3,8 +3,8 @@ import { createClient } from "@supabase/supabase-js";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { DIGITAL_PRODUCTS, productFor, type ProductId } from "./digital-products.ts";
 
-export function checkoutReady() {
-  return process.env.DIGITAL_CHECKOUT_ENABLED === "true" && (process.env.DOWNLOAD_SIGNING_SECRET?.length || 0) >= 32 && ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "DOWNLOAD_SIGNING_SECRET", "SUPABASE_SERVICE_ROLE_KEY", "NEXT_PUBLIC_SUPABASE_URL", "RESEND_API_KEY", "RESEND_FROM_EMAIL"].every(k => !!process.env[k]);
+export function checkoutReady(preview = false) {
+  return (process.env.DIGITAL_CHECKOUT_ENABLED === "true" || (preview && process.env.DIGITAL_CHECKOUT_ENABLED === "preview")) && (process.env.DOWNLOAD_SIGNING_SECRET?.length || 0) >= 32 && ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "DOWNLOAD_SIGNING_SECRET", "SUPABASE_SERVICE_ROLE_KEY", "NEXT_PUBLIC_SUPABASE_URL", "RESEND_API_KEY", "RESEND_FROM_EMAIL"].every(k => !!process.env[k]);
 }
 export function stripeClient() { if (!process.env.STRIPE_SECRET_KEY) throw new Error("Payments unavailable"); return new Stripe(process.env.STRIPE_SECRET_KEY, { maxNetworkRetries: 2, timeout: 15000 }); }
 export function storeOrigin() { return new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://littlespark.hsfinest.com").origin; }

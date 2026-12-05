@@ -42,3 +42,9 @@ test('fulfillment checks authoritative line items, successful charge, refunds an
   ...[{refunded:true},{amount_refunded:1},{disputed:true}].map(charge=>({payment_intent:{status:'succeeded',latest_charge:{...order.payment_intent.latest_charge,...charge}}}))
  ]) assert.equal(await paidOrder('cs_test_order',client({...order,...patch})),null);
 });
+
+test('preview checkout never opens public purchase buttons',()=>{
+ const old={...process.env};
+ const keys=['STRIPE_SECRET_KEY','STRIPE_WEBHOOK_SECRET','SUPABASE_SERVICE_ROLE_KEY','NEXT_PUBLIC_SUPABASE_URL','RESEND_API_KEY','RESEND_FROM_EMAIL'];
+ try {for(const k of keys)process.env[k]='test-fixture';process.env.DOWNLOAD_SIGNING_SECRET='x'.repeat(32);process.env.DIGITAL_CHECKOUT_ENABLED='preview';assert.equal(checkoutReady(),false);assert.equal(checkoutReady(true),true);process.env.DIGITAL_CHECKOUT_ENABLED='true';assert.equal(checkoutReady(),true);}finally{for(const k of [...keys,'DOWNLOAD_SIGNING_SECRET','DIGITAL_CHECKOUT_ENABLED']){if(old[k]===undefined)delete process.env[k];else process.env[k]=old[k];}}
+});
