@@ -40,7 +40,7 @@ export const SAMPLER_PAGES: PreviewImage[] = [
 ];
 
 export const COVER_123 = {
-  src: "/books/sades-world-123-cover-v2.png",
+  src: "/books/sades-world-123-cover-v3.png",
   alt: "Cover of Sade's World 123: Numbers & Counting, with Sade, a bunny and 1-2-3 blocks",
 };
 

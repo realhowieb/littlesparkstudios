@@ -10,7 +10,7 @@ export const CATALOG = [
   {
     slug: "sades-world-123", title: "Sade's World 123: Numbers & Counting",
     blurb: "Count, color and trace from 1 to 20 with friendly things to find on every page.",
-    cover: "/books/sades-world-123-cover-v2.png", status: "Paperback in review", ages: "3–6",
+    cover: "/books/sades-world-123-cover-v3.png", status: "Paperback in review", ages: "3–6",
     details: ["20 number activities from 1 to 20", "Number tracing, counting circles and find-it pictures", "A Counting Star Certificate", "46 paperback pages with blank activity backs"],
     previews: ["/books/sades-world-123-page-1.png", "/books/sades-world-123-page-2.png", "/books/sades-world-123-page-3.png"],
     previewLabels: ["Number 1", "Number 2", "Number 3"],
