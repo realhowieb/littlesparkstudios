@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
 import { productFor } from '../lib/digital-products.ts';
-import { eligibleProduct,downloadToken,verifyDownloadToken,checkoutReady } from '../lib/payments.ts';
+import { paidOrder,eligibleProduct,downloadToken,verifyDownloadToken,checkoutReady } from '../lib/payments.ts';
 process.env.DOWNLOAD_SIGNING_SECRET='test-only-secret-never-used-in-production';
 const paid={metadata:{store:'littlespark',product:'bundle'},mode:'payment',status:'complete',payment_status:'paid',currency:'usd',amount_subtotal:999};
 test('paid order requires store, product, amount, currency and confirmed payment',()=>{
@@ -29,4 +29,16 @@ test('webhook signatures reject altered payloads and wrong secrets',()=>{
  const secret='whsec_fixture';const header=stripe.webhooks.generateTestHeaderString({payload:body,secret});
  assert.equal(stripe.webhooks.constructEvent(body,header,secret).id,'evt_fixture');
  assert.throws(()=>stripe.webhooks.constructEvent(body+' ',header,secret));assert.throws(()=>stripe.webhooks.constructEvent(body,header,'whsec_wrong'));
+});
+
+test('fulfillment checks authoritative line items, successful charge, refunds and disputes',async()=>{
+ const order={...paid,line_items:{data:[{quantity:1,amount_subtotal:999}]},payment_intent:{status:'succeeded',latest_charge:{refunded:false,amount_refunded:0,disputed:false}}};
+ const client=s=>({checkout:{sessions:{retrieve:async()=>s}}});
+ assert.equal((await paidOrder('cs_test_order',client(order))).id,'bundle');
+ for(const patch of [
+  {line_items:{data:[{quantity:2,amount_subtotal:999}]}},
+  {line_items:{data:[{quantity:1,amount_subtotal:499}]}},
+  {payment_intent:{status:'processing',latest_charge:order.payment_intent.latest_charge}},
+  ...[{refunded:true},{amount_refunded:1},{disputed:true}].map(charge=>({payment_intent:{status:'succeeded',latest_charge:{...order.payment_intent.latest_charge,...charge}}}))
+ ]) assert.equal(await paidOrder('cs_test_order',client({...order,...patch})),null);
 });

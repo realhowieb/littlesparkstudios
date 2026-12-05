@@ -31,8 +31,7 @@ export function eligibleProduct(session: Stripe.Checkout.Session): ProductId | n
   if (!p || session.metadata?.store !== "littlespark" || session.mode !== "payment" || session.status !== "complete" || session.payment_status !== "paid" || session.currency !== "usd" || session.amount_subtotal !== p.cents) return null;
   return id as ProductId;
 }
-export async function paidOrder(sessionId: string) {
-  const stripe = stripeClient();
+export async function paidOrder(sessionId: string, stripe = stripeClient()) {
   const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ["payment_intent.latest_charge", "line_items"] });
   const id = eligibleProduct(session); if (!id) return null;
   const lines = session.line_items?.data;
