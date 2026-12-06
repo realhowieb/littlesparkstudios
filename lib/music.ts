@@ -29,11 +29,28 @@ export const LITTLE_SONGS = [
   { title: "Count with me", description: "Count to eight, one happy note at a time.", notes: [0, 1, 2, 3, 4, 5, 6, 7], lyrics: ["One", "two", "three", "four", "five", "six", "seven", "eight!"] },
   { title: "A little ABC", description: "Explore the first eight letters with a new tune.", notes: [4, 2, 0, 2, 3, 5, 4, 0], lyrics: ["A", "B", "C", "D", "E", "F", "G", "H!"] },
 ];
-export function beatHits(grid: boolean[][], bpm: number, loops = 1): SongHit[] {
+export function beatHits(grid: readonly (readonly boolean[])[], bpm: number, loops = 1): SongHit[] {
   const stepMs = 60000 / bpm / 2;
   const hits: SongHit[] = [];
   for (let loop = 0; loop < loops; loop++) for (let step = 0; step < 8; step++) {
     grid.forEach((row, i) => { if (row[step]) hits.push({ sound: 8 + i, time: (loop * 8 + step) * stepMs }); });
   }
   return hits;
+}
+
+export const BAND_STYLES = [
+  { id: "pop", label: "Gentle pop", bpm: 100, grid: [[true,false,false,false,true,false,false,false],[false,false,true,false,false,false,true,false],[true,false,true,false,true,false,true,false]] },
+  { id: "march", label: "March along", bpm: 112, grid: [[true,false,false,false,true,false,false,false],[false,false,true,false,false,false,true,false],[false,true,false,true,false,true,false,true]] },
+  { id: "lullaby", label: "Sleepy lullaby", bpm: 65, grid: [[true,false,false,false,false,false,true,false],[false,false,false,false,false,false,false,false],[false,false,true,false,true,false,false,false]] },
+] as const;
+export const SONG_STARTERS = [
+  { title: "A sunny hello", notes: [0, 2, 4, 2] },
+  { title: "Bunny’s little hop", notes: [4, 4, 2, 3] },
+  { title: "A rainbow wish", notes: [0, 3, 5, 4] },
+];
+export function completeSong(prefix: number[], ending: SongHit[], instrument: Instrument): SongHit[] {
+  const intro = prefix.map((sound, i) => ({ sound, time: i * 600, instrument }));
+  if (!ending.length) return intro;
+  const offset = ending[0].time;
+  return [...intro, ...ending.map(hit => ({ ...hit, time: prefix.length * 600 + 500 + hit.time - offset }))];
 }

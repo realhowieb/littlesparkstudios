@@ -15,3 +15,13 @@ Four synthesized instruments (piano, bells, xylophone and soft synth) share one 
 Sade's existing artwork and encouraging directions accompany activities. Spoken directions are an optional device speech-synthesis voice, labeled accordingly; no cloned Sade voice. Sound starts on a gesture, with volume/mute/stop controls. Pending notes and beat loops are canceled when changing activities or leaving the page. Commercial mobile buybar remains hidden on this route.
 
 Verification: TypeScript, production build and 20 automated tests pass. Music tests cover rhythm tolerance, invalid sequences, aligned lyrics, playable notes, drum-step export timing and PCM WAV structure/clipping. Desktop Chrome rendered guided lesson completion and counting melody playback. Full device/audio export download checks still need an iPhone/Android pass; browser review was interrupted by user activity. Do not describe those checks as completed.
+
+## Stage, band and duet update
+
+Sade's stage reuses the existing character illustration. CSS sway and instrument bops respond to notes and band playback; the Pause dancing toggle and reduced-motion preference disable animation.
+
+Free play offers Gentle pop, March along and Sleepy lullaby backing rhythms. They can be stopped or changed, stop on activity changes, and stop automatically after one minute. Start recording before selecting a band to capture its drum events alongside played notes; exports then include both.
+
+Finish My Song offers three four-note starters. After the introduction, children invent up to 16 notes or 12 seconds starting with their first note. Replay and WAV export combine Sade's introduction with the recorded ending, retaining selected instruments and relative timing. Endings remain in memory only.
+
+Verification for this update: production build, typecheck and all 22 tests passed. Chrome review completed a duet, confirmed its WAV download (423 KB, Done), and started/stopped Gentle pop accompaniment. Mobile hardware checks remain outstanding.

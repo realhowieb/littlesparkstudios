@@ -49,3 +49,21 @@ test('download encoder creates mono 16-bit PCM WAV with clipped, correctly signe
   assert.equal(view.getInt16(48,true),0);
   assert.equal(view.getInt16(52,true),32767);
 });
+
+import { completeSong, SONG_STARTERS, BAND_STYLES } from '../lib/music.ts';
+test('duet keeps the starter and shifts a timed ending after it without changing instruments', () => {
+ const song=completeSong([0,2,4,2],[{sound:5,time:1234,instrument:'bells'},{sound:7,time:1700,instrument:'synth'}],'piano');
+ assert.deepEqual(song.slice(0,4).map(h=>h.time),[0,600,1200,1800]);
+ assert.deepEqual(song.slice(4),[{sound:5,time:2900,instrument:'bells'},{sound:7,time:3366,instrument:'synth'}]);
+ assert.equal(completeSong([0,2],[],'xylophone').length,2);
+});
+test('all starters are four valid notes and backing styles provide different playable eight-step rhythms', () => {
+ assert.equal(SONG_STARTERS.length,3);
+ assert.ok(SONG_STARTERS.every(s=>s.notes.length===4 && s.notes.every(n=>n>=0 && n<8)));
+ assert.equal(BAND_STYLES.length,3);
+ for (const band of BAND_STYLES) {
+  assert.ok(band.bpm>=60 && band.bpm<=140);
+  assert.ok(band.grid.length===3 && band.grid.every(row=>row.length===8));
+  assert.ok(beatHits(band.grid,band.bpm).length>0);
+ }
+});

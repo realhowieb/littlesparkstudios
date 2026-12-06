@@ -66,3 +66,20 @@ h4 {
     animation: none;
   }
 }
+
+@keyframes stage-dance {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+@keyframes stage-bop {
+  0%, 100% { transform: scale(1) rotate(-5deg); }
+  50% { transform: scale(1.08) rotate(5deg); }
+}
+.stage-dance { animation: stage-dance 0.7s ease-in-out infinite; transform-origin: bottom center; }
+.stage-bop { animation: stage-bop 0.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .stage-dance, .stage-bop { animation: none; }
+}
+@media (max-width: 420px) {
+  .stage-instrument { padding: 0.6rem; font-size: 1.6rem; }
+}

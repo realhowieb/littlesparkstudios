@@ -2,14 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX, Play, Square, RotateCcw, Sparkles, Drum, Piano, Headphones, Download } from "lucide-react";
-import { NOTES, ECHO_PATTERNS, matchesRhythm, type SongHit, INSTRUMENTS, type Instrument } from "@/lib/music";
+import { NOTES, ECHO_PATTERNS, matchesRhythm, type SongHit, INSTRUMENTS, type Instrument, BAND_STYLES } from "@/lib/music";
 
+import MusicStage from "./MusicStage";
+import FinishMySong from "./FinishMySong";
 import MusicAdventures, { type Adventure } from "./MusicAdventures";
 import { synthesize, downloadSong } from "@/lib/music-audio";
 
-type Mode = "play" | "echo" | "count" | "tempo" | Adventure;
+type Mode = "play" | "echo" | "count" | "tempo" | "finish" | Adventure;
 const GAMES: { id: Mode; title: string; subtitle: string; icon: string }[] = [
   { id: "play", title: "Make a song", subtitle: "Your sounds. Your little masterpiece.", icon: "♫" },
+  { id: "finish", title: "Finish my song", subtitle: "Sade starts. You dream up the ending.", icon: "♬" },
   { id: "guided", title: "Glowing keys", subtitle: "Learn a little tune with Sade.", icon: "✧" },
   { id: "beats", title: "Build a beat", subtitle: "Tap, loop and make it yours.", icon: "▦" },
   { id: "colors", title: "Musical colors", subtitle: "Play a rainbow of sound.", icon: "◒" },
@@ -32,6 +35,9 @@ export default function MusicPlayground() {
   const expected = useRef<number[]>([]);
   const answer = useRef<number | string>(0);
   const round = useRef(0);
+  const bandTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const bandHit = useRef<(index: number) => void>(() => {});
+  const [band, setBand] = useState("off");
   const [mode, setMode] = useState<Mode>("play");
   const [instrument, setInstrument] = useState<Instrument>("piano");
   const [saving, setSaving] = useState(false);
@@ -59,7 +65,22 @@ export default function MusicPlayground() {
     }
     return () => window.speechSynthesis.cancel();
   }, [message, voiceGuide, muted, volume]);
+  useEffect(() => {
+    const style = BAND_STYLES.find(s => s.id === band);
+    if (!style) return;
+    let alive = true; let step = 0;
+    const tick = () => {
+      if (!alive) return;
+      style.grid.forEach((row, i) => { if (row[step]) bandHit.current(i + 8); });
+      step = (step + 1) % 8;
+      bandTimers.current.push(setTimeout(tick, 60000 / style.bpm / 2));
+    };
+    tick();
+    bandTimers.current.push(setTimeout(() => { setBand("off"); setMessage("What a lovely concert! Your band is taking a little rest."); }, 60000));
+    return () => { alive = false; bandTimers.current.forEach(clearTimeout); bandTimers.current = []; };
+  }, [band]);
   useEffect(() => () => {
+    bandTimers.current.forEach(clearTimeout);
     timers.current.forEach(clearTimeout);
     void context.current?.close();
   }, []);
@@ -81,6 +102,7 @@ export default function MusicPlayground() {
   }
   function later(fn: () => void, ms: number) { timers.current.push(setTimeout(fn, ms)); }
   function stop() {
+    setBand("off"); bandTimers.current.forEach(clearTimeout); bandTimers.current = [];
     audioEpoch.current++;
     timers.current.forEach(clearTimeout); timers.current = [];
     recordStart.current = null; setRecording(false); setBusy(false); setActive(null);
@@ -109,9 +131,10 @@ export default function MusicPlayground() {
       if (songRef.current.length === 64) { recordStart.current = null; setRecording(false); setMessage("Your song is ready! Tap play to hear it."); }
     }
   }
+  bandHit.current = hit;
   function select(next: Mode) {
     stop(); setMode(next); setPhase("ready"); setProgress(0);
-    setMessage(next === "play" ? "Hello, music maker! Pick a key and let’s play." : next === "beats" ? "Let’s build a beat! Tap squares, then loop your rhythm." : ["guided", "colors", "sing"].includes(next) ? "Let’s explore a little melody together. Pick a tune and press play!" : "Tap Listen. Let’s discover a beat together!");
+    setMessage(next === "play" ? "Hello, music maker! Pick a key and let’s play." : next === "beats" ? "Let’s build a beat! Tap squares, then loop your rhythm." : ["guided", "colors", "sing", "finish"].includes(next) ? "Let’s explore a little melody together. Pick a tune and press play!" : "Tap Listen. Let’s discover a beat together!");
   }
   async function listen() {
     stop();
@@ -138,7 +161,7 @@ export default function MusicPlayground() {
   }
   function record() {
     stop(); songRef.current = []; setSong([]); recordStart.current = performance.now(); setRecording(true);
-    setMessage("You’re the composer! Play up to 30 seconds of piano and drums.");
+    setMessage("You’re the composer! Play keys and drums, or choose a backing band to record it too. You have up to 30 seconds.");
     later(() => { recordStart.current = null; setRecording(false); setMessage("Your song is ready! Tap play to hear it."); }, 30000);
   }
   async function playSong() {
@@ -158,6 +181,8 @@ export default function MusicPlayground() {
       <div className="relative mt-6 flex flex-wrap gap-2 text-sm font-semibold"><span className="rounded-full bg-white/80 px-3 py-2">Ages 3–6 + a grown-up</span><span className="rounded-full bg-white/80 px-3 py-2">Free to play</span><span className="rounded-full bg-white/80 px-3 py-2">No sign-up</span></div>
     </section>
 
+    <MusicStage active={active} band={band !== "off"} sparks={stars} />
+
     <div className="my-7 flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-center gap-2 font-display text-lg font-medium"><Sparkles className="text-amber-600" aria-hidden="true" /> {stars === 0 ? "Every little try is a spark" : `${stars} musical ${stars === 1 ? "spark" : "sparks"} today!`}</div>
       <div className="flex items-center gap-3 rounded-full border border-charcoal/10 bg-white px-3 py-2"><button className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-ivory" onClick={() => setMuted(v => !v)} aria-label={muted ? "Turn sound on" : "Mute sound"} aria-pressed={muted}>{muted ? <VolumeX /> : <Volume2 />}</button><label className="sr-only" htmlFor="music-volume">Volume</label><input id="music-volume" className="w-24 accent-violet-600" type="range" min="0" max="75" value={volume} onChange={e => setVolume(Number(e.target.value))} /></div>
@@ -171,7 +196,8 @@ export default function MusicPlayground() {
       <div className="mb-7 flex min-h-20 items-center gap-3 rounded-2xl bg-[#fff8df] p-4"><img src="/books/colors-creative.png" alt="Sade painting a rainbow" className="h-24 w-20 shrink-0 rounded-xl bg-white object-contain" /><div><p className="mb-1 text-xs font-bold uppercase tracking-widest text-violet-800">Create with Sade</p><p role="status" className="font-display text-lg font-medium">{message}</p><button aria-pressed={voiceGuide} onClick={() => setVoiceGuide(v => !v)} className="mt-2 min-h-11 text-sm font-semibold text-violet-800 underline">{voiceGuide ? "Turn spoken guide off" : "Read directions aloud"}</button><span className="ml-2 text-xs text-muted">Device voice</span></div></div>
       {muted && <p className="mb-4 text-sm font-semibold text-violet-800">Sound is muted. Tap the speaker above when you’re ready to listen.</p>}
       <div className="mb-6 flex flex-wrap items-center gap-2" aria-label="Choose an instrument"><span className="mr-1 text-sm font-semibold">Your sound</span>{INSTRUMENTS.map(item => <button key={item.id} aria-pressed={instrument === item.id} onClick={() => setInstrument(item.id)} className={`min-h-12 rounded-full border-2 px-4 py-2 font-display font-medium ${instrument === item.id ? "border-violet-600 bg-violet-50" : "border-charcoal/10"}`}><span aria-hidden="true">{item.icon} </span>{item.label}</button>)}</div>
-      {(["guided", "beats", "colors", "sing"] as string[]).includes(mode) ? <MusicAdventures key={mode} mode={mode as Adventure} sound={sound} stop={stop} later={later} instrument={instrument} say={setMessage} celebrate={() => setStars(s => s + 1)} /> : mode === "play" ? <>
+      {mode === "finish" ? <FinishMySong sound={sound} stop={stop} later={later} instrument={instrument} say={setMessage} celebrate={() => setStars(s => s + 1)} /> : (["guided", "beats", "colors", "sing"] as string[]).includes(mode) ? <MusicAdventures key={mode} mode={mode as Adventure} sound={sound} stop={stop} later={later} instrument={instrument} say={setMessage} celebrate={() => setStars(s => s + 1)} /> : mode === "play" ? <>
+        <div className="mb-6 rounded-2xl bg-sky-50 p-5"><h2 className="text-xl font-semibold">Your little backing band</h2><p className="mt-2 text-sm text-muted">Choose a rhythm and play along. Start recording first to include the band in your song.</p><div className="mt-4 flex flex-wrap gap-2">{BAND_STYLES.map(style => <button key={style.id} disabled={busy} aria-pressed={band === style.id} onClick={() => { void audio(); setBand(style.id); setMessage(`${style.label} is ready. Play along with your band!`); }} className={`min-h-12 rounded-full border-2 px-4 py-2 font-display font-medium disabled:opacity-40 ${band === style.id ? "border-sky-700 bg-sky-200" : "border-sky-200 bg-white"}`}>{style.label}</button>)}<button disabled={band === "off"} onClick={() => setBand("off")} className="min-h-12 rounded-full bg-charcoal px-4 py-2 font-semibold text-white disabled:opacity-40">Stop band</button></div><p className="mt-3 text-xs text-muted">Quiet rhythm accompaniment · Stops after one minute · Stop or change it anytime</p></div>
         <div className="mb-4 flex items-center justify-between"><h2 className="flex items-center gap-2 text-xl font-semibold"><Piano aria-hidden="true" /> Rainbow piano</h2><span className="text-sm text-muted">Tap to play</span></div>
         <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5 rounded-3xl bg-[#252039] p-2.5 sm:gap-2 sm:p-4">
           {NOTES.map((note, i) => <button key={i} onPointerDown={e => { if (e.button !== 0) return; e.preventDefault(); hit(i); }} onClick={e => { if (e.detail === 0) hit(i); }} aria-label={`Play ${note.name}${i === 7 ? " high" : ""}, ${note.solfege}`} style={{ backgroundColor: note.color }} className={`flex h-28 touch-none flex-col items-center justify-end rounded-b-xl rounded-t-md border-b-[6px] border-black/15 pb-5 text-charcoal transition sm:h-52 ${active === i ? "translate-y-1 brightness-110 border-b-2" : ""}`}><span className="font-display text-xl font-semibold sm:text-3xl">{note.name}</span><span className="mt-1 text-[10px] font-semibold sm:text-sm">{note.solfege}</span></button>)}
