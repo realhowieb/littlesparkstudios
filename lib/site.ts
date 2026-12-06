@@ -90,5 +90,6 @@ export const NAV = [
   { href: "/books", label: "Books" },
   { href: "/freebies", label: "Free Printables" },
   { href: "/studio", label: "LittleSpark Studio" },
+  { href: "/music", label: "Music Playground" },
   { href: "/about", label: "About" },
 ];

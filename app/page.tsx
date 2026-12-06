@@ -97,6 +97,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-violet-100 p-7 sm:flex-row sm:items-center sm:p-10">
+          <div><p className="text-sm font-bold uppercase tracking-widest text-violet-800">A new way to play</p><h2 className="mt-2 text-3xl font-semibold">Sade’s Music Playground</h2><p className="mt-2 max-w-lg text-muted">Play a rainbow piano, tap the drums and discover your very own rhythm. Free musical fun for little learners.</p></div>
+          <Link href="/music" className="shrink-0 rounded-full bg-violet-700 px-6 py-3.5 font-display text-lg font-semibold text-white">Let’s make music →</Link>
+        </div>
+      </section>
+
       {/* LittleSpark */}
       <section id="studio" className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">

@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import AmazonButton from "./AmazonButton";
+import { usePathname } from "next/navigation";
 
 const KEY = "lss:buybar-dismissed";
 
 /** Phone-only bar pinned to the bottom of the screen. Can be closed for the visit. */
 export default function MobileBuyBar() {
+  const pathname = usePathname();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -18,7 +20,7 @@ export default function MobileBuyBar() {
     setShow(!dismissed);
   }, []);
 
-  if (!show) return null;
+  if (!show || pathname === "/music") return null;
 
   const close = () => {
     setShow(false);
