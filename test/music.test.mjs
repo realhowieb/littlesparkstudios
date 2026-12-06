@@ -67,3 +67,10 @@ test('all starters are four valid notes and backing styles provide different pla
   assert.ok(beatHits(band.grid,band.bpm).length>0);
  }
 });
+
+import { melodyHits, melodyLength } from '../lib/music.ts';
+test('preloaded classics have aligned lyrics and rhythms, held notes and valid single-octave keys',()=>{
+ const classics=LITTLE_SONGS.filter(s=>s.traditional);assert.equal(classics.length,3);
+ for(const song of classics){assert.equal(song.notes.length,song.lyrics.length);assert.equal(song.beats.length,song.notes.length);assert.ok(song.beats.every(b=>b>0));assert.ok(song.notes.every(n=>n>=0&&n<8));const hits=melodyHits(song,'bells');assert.ok(hits.every((h,i)=>!i||h.time>hits[i-1].time));assert.ok(melodyLength(song)>hits.at(-1).time);}
+ const twinkle=classics.find(s=>s.title.startsWith('Twinkle'));const hits=melodyHits(twinkle,'piano');assert.equal(hits[7].time-hits[6].time,twinkle.beatMs*2);
+});

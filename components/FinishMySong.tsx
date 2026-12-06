@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Play, Square, Download } from "lucide-react";
 import { NOTES, SONG_STARTERS, completeSong, type Instrument, type SongHit } from "@/lib/music";
+import { KeepSong } from "./MusicShelf";
 import { downloadSong } from "@/lib/music-audio";
 const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-violet-700 px-5 py-3 font-display font-semibold text-white disabled:opacity-40";
 export default function FinishMySong({ sound, stop, later, instrument, say, celebrate }: {
@@ -56,6 +57,7 @@ export default function FinishMySong({ sound, stop, later, instrument, say, cele
     <div className="mb-5 grid gap-3 sm:grid-cols-2"><div className="rounded-2xl bg-violet-50 p-4"><h3 className="font-semibold">Sade’s beginning</h3><p className="mt-2 font-display text-xl">{starter.notes.map(n => NOTES[n].solfege).join(" · ")}</p></div><div className="rounded-2xl bg-amber-50 p-4"><h3 className="font-semibold">Your very own ending</h3><p className="mt-2 font-display text-xl">{ending.length ? ending.map(h => NOTES[h.sound].solfege).join(" · ") : "What will you dream up?"}</p></div></div>
     <div className="mb-6 flex flex-wrap gap-3">{phase === "listen" || phase === "replay" ? <button className={BTN} onClick={() => { halt(); setPhase(hits.current.length ? "done" : "ready"); }}><Square size={18} />Stop</button> : phase === "create" ? <button className={BTN} onClick={finish}>My ending is ready</button> : <button className={BTN} onClick={begin}><Play size={18} />{phase === "done" ? "Make another ending" : "Sade, start the song!"}</button>}{phase === "done" && <><button className={`${BTN} bg-sunflower text-charcoal`} onClick={replay}><Play size={18} />Play our song</button><button className={`${BTN} bg-charcoal`} disabled={saving} onClick={save}><Download size={18} />{saving ? "Saving…" : "Save our song"}</button></>}</div>
     <div className="grid grid-cols-4 gap-2 rounded-3xl bg-[#252039] p-3 sm:grid-cols-8">{NOTES.map((note, i) => <button key={i} disabled={phase !== "create"} onClick={() => tap(i)} aria-label={`Add ${note.name}${i === 7 ? " high" : ""} to my ending`} style={{backgroundColor:note.color}} className={`min-h-28 rounded-xl border-b-4 border-black/20 font-display text-2xl font-semibold disabled:opacity-60 ${lit === i ? "ring-4 ring-white" : ""}`}>{note.name}<span className="block text-xs font-sans">{note.solfege}</span></button>)}</div>
+    {phase === "done" && <KeepSong hits={completeSong(starter.notes, ending, introInstrument.current)} defaultTitle={`${starter.title} — my ending`} />}
     <p className="mt-4 text-sm text-muted">Up to 16 notes or 12 seconds after your first note. Save the WAV to keep your duet.</p>
   </div>;
 }

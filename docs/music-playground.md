@@ -31,3 +31,13 @@ Verification for this update: production build, typecheck and all 22 tests passe
 The stage drum and piano were decorative spans, and per-note animation lasted only 180ms against a 700ms dance cycle. They are now labeled native buttons connected to the audio engine. The stage piano cycles C/E/G/high C; free-play stage taps are included in an active recording. A separate beat counter keeps animation visible for 1.4 seconds after each successful sound, including repeated notes. Let's dance now starts independent movement; Pause dancing stops it. Reduced-motion preference remains respected with a visible explanation.
 
 Verification: Chrome stage taps produced audio; Let's dance changed to Pause dancing and the character visibly tilted; pause restored the idle control. Typecheck, production build and all 22 tests passed.
+
+## Grouped activities, local shelf and familiar songs
+
+Activities are grouped into Play (instruments, sing-along), Learn (guided keys, colors and rhythm games), and Create (recording, beat building, creative duets). My Music Shelf is available in Create with a shortcut in every group.
+
+Keep on my shelf stores explicitly named creations locally under `littlespark:music-shelf:v1`. Shelf entries retain note timings and instrument choices, survive refresh, and support playback, reopening, rename, WAV download, removal and one-item undo. A 20-song cap and bounded/validated event format prevent unbounded saved playback; unsupported/corrupt storage is reported without replacing existing data. Storage failures leave the current draft available for WAV export. Browser/site data clearing can erase entries. No songs or titles are uploaded; local and production origins have separate shelves. Privacy copy describes this storage.
+
+Three traditional favorites join the original tunes: Twinkle, Twinkle, Little Star; Mary Had a Little Lamb; Row, Row, Row Your Boat. They use our synthesized instruments, not third-party recordings. Per-note rhythm durations are shared by demonstrations, WAV exports and shelf playback; long lyric displays advance in small groups. Glowing-key practice remains self-paced. Archival discovery references: https://www.loc.gov/item/2023838232/ ; https://www.loc.gov/item/2016766456/ ; https://www.loc.gov/item/2023807004/ . These are historical song references, not imported arrangements or recordings.
+
+Verification: all 26 tests and production build passed. In Chrome, a named Twinkle song saved successfully, remained visible after refresh, played from the shelf, and could be removed with Undo offered. Group navigation and all three new song choices were visible. Howard reported phone testing had no issues before this update; no new physical-device test was performed for this version.

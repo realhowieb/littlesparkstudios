@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX, Play, Square, RotateCcw, Sparkles, Drum, Piano, Headphones, Download } from "lucide-react";
 import { NOTES, ECHO_PATTERNS, matchesRhythm, type SongHit, INSTRUMENTS, type Instrument, BAND_STYLES } from "@/lib/music";
 
+import { KeepSong, MusicShelfPanel, MusicShelfProvider } from "./MusicShelf";
+import type { SavedSong } from "@/lib/music-shelf";
 import MusicStage from "./MusicStage";
 import FinishMySong from "./FinishMySong";
 import MusicAdventures, { type Adventure } from "./MusicAdventures";
@@ -16,14 +18,21 @@ const GAMES: { id: Mode; title: string; subtitle: string; icon: string }[] = [
   { id: "guided", title: "Glowing keys", subtitle: "Learn a little tune with Sade.", icon: "✧" },
   { id: "beats", title: "Build a beat", subtitle: "Tap, loop and make it yours.", icon: "▦" },
   { id: "colors", title: "Musical colors", subtitle: "Play a rainbow of sound.", icon: "◒" },
-  { id: "sing", title: "Sing with Sade", subtitle: "Original tunes. Your happy voice.", icon: "♪" },
+  { id: "sing", title: "Sing with Sade", subtitle: "Familiar favorites. Your happy voice.", icon: "♪" },
   { id: "echo", title: "Copy my beat", subtitle: "Listen, then tap it back.", icon: "✦" },
   { id: "count", title: "Count the beats", subtitle: "How many did you hear?", icon: "123" },
   { id: "tempo", title: "Fast or slow?", subtitle: "Listen to the speed of the beat.", icon: "↝" },
 ];
 const BUTTON = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-3 font-display font-semibold disabled:opacity-45 disabled:cursor-not-allowed transition active:scale-95";
 
-export default function MusicPlayground() {
+const GROUPS = [
+  { id: "play", label: "Play", intro: "Explore sounds and sing with Sade.", icon: "♫", modes: ["play", "sing"] },
+  { id: "learn", label: "Learn", intro: "Little lessons for curious listening ears.", icon: "✦", modes: ["guided", "colors", "echo", "count", "tempo"] },
+  { id: "create", label: "Create", intro: "Make something yours—and keep it on your music shelf.", icon: "♬", modes: ["play", "beats", "finish"] },
+] as const;
+type Group = typeof GROUPS[number]["id"];
+export default function MusicPlayground() { return <MusicShelfProvider><Playground /></MusicShelfProvider>; }
+function Playground() {
   const audioEpoch = useRef(0);
   const context = useRef<AudioContext | null>(null);
   const master = useRef<GainNode | null>(null);
@@ -38,6 +47,10 @@ export default function MusicPlayground() {
   const bandTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const bandHit = useRef<(index: number) => void>(() => {});
   const [band, setBand] = useState("off");
+  const [group, setGroup] = useState<Group>("play");
+  const [songName, setSongName] = useState("My little song");
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const [pendingSong, setPendingSong] = useState<SavedSong | null>(null);
   const [mode, setMode] = useState<Mode>("play");
   const [instrument, setInstrument] = useState<Instrument>("piano");
   const [saving, setSaving] = useState(false);
@@ -103,6 +116,7 @@ export default function MusicPlayground() {
   }
   function later(fn: () => void, ms: number) { timers.current.push(setTimeout(fn, ms)); }
   function stop() {
+    setPlayingId(null);
     setBand("off"); bandTimers.current.forEach(clearTimeout); bandTimers.current = [];
     audioEpoch.current++;
     timers.current.forEach(clearTimeout); timers.current = [];
@@ -162,17 +176,36 @@ export default function MusicPlayground() {
     if (taps.current.length === expected.current.length) finish(matchesRhythm(expected.current, taps.current));
   }
   function record() {
-    stop(); songRef.current = []; setSong([]); recordStart.current = performance.now(); setRecording(true);
+    stop(); songRef.current = []; setSong([]); setSongName("My little song"); recordStart.current = performance.now(); setRecording(true);
     setMessage("You’re the composer! Play keys and drums, or choose a backing band to record it too. You have up to 30 seconds.");
     later(() => { recordStart.current = null; setRecording(false); setMessage("Your song is ready! Tap play to hear it."); }, 30000);
   }
-  async function playSong() {
-    stop(); if (!await audio() || !song.length) return;
-    setBusy(true); setMessage("Now playing: your little masterpiece!");
-    const offset = song[0].time;
-    song.forEach(hit => later(() => { void sound(hit.sound, hit.instrument); }, hit.time - offset));
-    later(() => { setBusy(false); setMessage("That song is all yours. Play it again or make a new one!"); }, song[song.length - 1].time - offset + 1000);
+  async function playHits(hits: SongHit[], id: string | null = null) {
+    stop(); if (!await audio() || !hits.length) return;
+    setBusy(true); setPlayingId(id); setMessage("Now playing: your little masterpiece!");
+    const offset = hits[0].time;
+    hits.forEach(hit => later(() => { void sound(hit.sound, hit.instrument); }, hit.time - offset));
+    later(() => { setBusy(false); setPlayingId(null); setMessage("That song is all yours. Play it again or make a new one!"); }, hits[hits.length - 1].time - offset + 1600);
   }
+  function playSong() { return playHits(song); }
+  useEffect(() => {
+    if (!pendingSong) return;
+    void playHits(pendingSong.hits, pendingSong.id);
+    setPendingSong(null);
+  }, [pendingSong]);
+  function chooseGroup(next: Group) {
+    setGroup(next); select(GROUPS.find(g => g.id === next)!.modes[0]);
+  }
+  function openSaved(saved: SavedSong) {
+    setGroup("create"); select("play"); setSong(saved.hits); songRef.current = saved.hits; setSongName(saved.title);
+    setMessage(`Opened “${saved.title}”. Play it again, or download a copy.`);
+    requestAnimationFrame(() => document.getElementById("music-activity")?.scrollIntoView({behavior:"smooth",block:"start"}));
+  }
+  async function playSaved(saved: SavedSong) {
+    if (!await audio()) return;
+    setGroup("create"); select("play"); setPendingSong(saved);
+  }
+
 
   return <div className="music-playground mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
     <section className="relative overflow-hidden rounded-[2rem] bg-[#eee7ff] px-6 py-8 sm:px-10 sm:py-10">
@@ -190,11 +223,15 @@ export default function MusicPlayground() {
       <div className="flex items-center gap-3 rounded-full border border-charcoal/10 bg-white px-3 py-2"><button className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-ivory" onClick={() => setMuted(v => !v)} aria-label={muted ? "Turn sound on" : "Mute sound"} aria-pressed={muted}>{muted ? <VolumeX /> : <Volume2 />}</button><label className="sr-only" htmlFor="music-volume">Volume</label><input id="music-volume" className="w-24 accent-violet-600" type="range" min="0" max="75" value={volume} onChange={e => setVolume(Number(e.target.value))} /></div>
     </div>
 
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Choose a musical activity">
-      {GAMES.map(game => <button key={game.id} onClick={() => select(game.id)} aria-pressed={mode === game.id} className={`rounded-2xl border-2 p-4 text-left transition ${mode === game.id ? "border-violet-600 bg-violet-50 shadow-soft" : "border-charcoal/10 bg-white hover:border-violet-300"}`}><span className="mb-2 block font-display text-2xl text-violet-700" aria-hidden="true">{game.icon}</span><span className="block font-display text-lg font-semibold">{game.title}</span><span className="mt-1 hidden text-sm text-muted sm:block">{game.subtitle}</span></button>)}
+    <nav aria-label="Music playground sections" className="grid grid-cols-3 gap-3">
+      {GROUPS.map(item => <button key={item.id} aria-pressed={group === item.id} onClick={() => chooseGroup(item.id)} className={`min-h-20 rounded-2xl border-2 px-3 py-4 font-display text-xl font-semibold transition sm:text-2xl ${group === item.id ? "border-violet-600 bg-violet-100 shadow-soft" : "border-charcoal/10 bg-white hover:border-violet-300"}`}><span aria-hidden="true" className="mr-2 text-violet-700">{item.icon}</span>{item.label}</button>)}
+    </nav>
+    <div className="my-5 flex flex-wrap items-center justify-between gap-3"><p className="text-muted">{GROUPS.find(item => item.id === group)?.intro}</p><button className="min-h-11 rounded-full border border-violet-200 bg-white px-4 font-semibold text-violet-800" onClick={() => { if(group!=="create")chooseGroup("create");requestAnimationFrame(()=>document.getElementById("music-shelf")?.scrollIntoView({behavior:"smooth",block:"start"})); }}>My Music Shelf ↓</button></div>
+    <div className={`grid grid-cols-2 gap-3 ${group === "play" ? "sm:grid-cols-2" : "lg:grid-cols-3"}`} aria-label={`${group} activities`}>
+      {GAMES.filter(game => (GROUPS.find(item => item.id === group)!.modes as readonly string[]).includes(game.id)).map(game => <button key={game.id} onClick={() => select(game.id)} aria-pressed={mode === game.id} className={`rounded-2xl border-2 p-4 text-left transition ${mode === game.id ? "border-violet-600 bg-violet-50 shadow-soft" : "border-charcoal/10 bg-white hover:border-violet-300"}`}><span className="mb-2 block font-display text-2xl text-violet-700" aria-hidden="true">{game.icon}</span><span className="block font-display text-lg font-semibold">{game.id === "play" ? group === "create" ? "Record a song" : "Explore instruments" : game.title}</span><span className="mt-1 hidden text-sm text-muted sm:block">{game.subtitle}</span></button>)}
     </div>
 
-    <section className="mt-5 rounded-[2rem] border border-charcoal/10 bg-white p-4 shadow-soft sm:p-8" aria-label={GAMES.find(g => g.id === mode)?.title}>
+    <section id="music-activity" className="mt-5 rounded-[2rem] border border-charcoal/10 bg-white p-4 shadow-soft sm:p-8" aria-label={GAMES.find(g => g.id === mode)?.title}>
       <div className="mb-7 flex min-h-20 items-center gap-3 rounded-2xl bg-[#fff8df] p-4"><span role="img" aria-label="Sade in her yellow dress" className="sade-guide-portrait h-24 w-24 shrink-0" /><div><p className="mb-1 text-xs font-bold uppercase tracking-widest text-violet-800">Create with Sade</p><p role="status" className="font-display text-lg font-medium">{message}</p><button aria-pressed={voiceGuide} onClick={() => setVoiceGuide(v => !v)} className="mt-2 min-h-11 text-sm font-semibold text-violet-800 underline">{voiceGuide ? "Turn spoken guide off" : "Read directions aloud"}</button><span className="ml-2 text-xs text-muted">Device voice</span></div></div>
       {muted && <p className="mb-4 text-sm font-semibold text-violet-800">Sound is muted. Tap the speaker above when you’re ready to listen.</p>}
       <div className="mb-6 flex flex-wrap items-center gap-2" aria-label="Choose an instrument"><span className="mr-1 text-sm font-semibold">Your sound</span>{INSTRUMENTS.map(item => <button key={item.id} aria-pressed={instrument === item.id} onClick={() => setInstrument(item.id)} className={`min-h-12 rounded-full border-2 px-4 py-2 font-display font-medium ${instrument === item.id ? "border-violet-600 bg-violet-50" : "border-charcoal/10"}`}><span aria-hidden="true">{item.icon} </span>{item.label}</button>)}</div>
@@ -206,7 +243,7 @@ export default function MusicPlayground() {
         </div>
         <h2 className="mb-4 mt-8 flex items-center gap-2 text-xl font-semibold"><Drum aria-hidden="true" /> A little rhythm</h2>
         <div className="grid grid-cols-3 gap-3">{[{ name: "Boom", sub: "Big drum", color: "bg-rose-100 border-rose-300" }, { name: "Clap", sub: "Snare", color: "bg-sky-100 border-sky-300" }, { name: "Tss", sub: "Hi-hat", color: "bg-amber-100 border-amber-300" }].map((pad, i) => <button key={pad.name} onPointerDown={e => { if (e.button !== 0) return; e.preventDefault(); hit(i + 8); }} onClick={e => { if (e.detail === 0) hit(i + 8); }} aria-label={`Play ${pad.sub}`} className={`min-h-28 touch-none rounded-3xl border-b-[6px] p-3 transition ${pad.color} ${active === i + 8 ? "scale-95 brightness-110" : ""}`}><span className="block font-display text-2xl font-semibold">{pad.name}!</span><span className="text-xs sm:text-sm">{pad.sub}</span></button>)}</div>
-        <div className="mt-8 rounded-2xl bg-ivory p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold">My little song</h2><p className="mt-1 text-sm text-muted">{recording ? `Recording… ${song.length} sounds` : song.length ? `${song.length} sounds, made by you.` : "Record your piano and drum sounds. Then listen back!"}</p></div><div className="flex flex-wrap gap-2">{recording || busy ? <button className={`${BUTTON} bg-charcoal text-white`} onClick={() => { stop(); setMessage("All stopped. Ready when you are!"); }}><Square size={17} />Stop</button> : <button className={`${BUTTON} bg-coral text-charcoal`} onClick={record}><span className="h-3 w-3 rounded-full bg-rose-800" />{song.length ? "New song" : "Record"}</button>}<button className={`${BUTTON} bg-sunflower`} disabled={!song.length || recording || busy} onClick={playSong}><Play size={18} />Play song</button><button className={`${BUTTON} bg-violet-700 text-white`} disabled={!song.length || recording || busy || saving} onClick={saveSong}><Download size={18} />{saving ? "Saving…" : "Save WAV"}</button><button className={`${BUTTON} border border-charcoal/20`} disabled={!song.length || recording || busy} onClick={() => { setSong([]); songRef.current = []; setMessage("A fresh start for a brand-new song!"); }} aria-label="Clear song"><RotateCcw size={18} /></button></div></div><p className="mt-3 text-xs text-muted">Up to 30 seconds · Save a WAV to keep it · Refreshing clears unsaved music</p></div>
+        <div className="mt-8 rounded-2xl bg-ivory p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold">My little song</h2><p className="mt-1 text-sm text-muted">{recording ? `Recording… ${song.length} sounds` : song.length ? `${song.length} sounds, made by you.` : "Record your piano and drum sounds. Then listen back!"}</p></div><div className="flex flex-wrap gap-2">{recording || busy ? <button className={`${BUTTON} bg-charcoal text-white`} onClick={() => { stop(); setMessage("All stopped. Ready when you are!"); }}><Square size={17} />Stop</button> : <button className={`${BUTTON} bg-coral text-charcoal`} onClick={record}><span className="h-3 w-3 rounded-full bg-rose-800" />{song.length ? "New song" : "Record"}</button>}<button className={`${BUTTON} bg-sunflower`} disabled={!song.length || recording || busy} onClick={playSong}><Play size={18} />Play song</button><button className={`${BUTTON} bg-violet-700 text-white`} disabled={!song.length || recording || busy || saving} onClick={saveSong}><Download size={18} />{saving ? "Saving…" : "Save WAV"}</button><button className={`${BUTTON} border border-charcoal/20`} disabled={!song.length || recording || busy} onClick={() => { setSong([]); songRef.current = []; setMessage("A fresh start for a brand-new song!"); }} aria-label="Clear song"><RotateCcw size={18} /></button></div></div><KeepSong hits={song} defaultTitle={songName} disabled={recording || busy} /><p className="mt-3 text-xs text-muted">Up to 30 seconds · Keep on your shelf or download a WAV · Refreshing clears unsaved music</p></div>
       </> : <div className="mx-auto max-w-xl py-3 text-center">
         <Headphones className="mx-auto mb-4 h-9 w-9 text-violet-600" aria-hidden="true" /><h2 className="text-3xl font-semibold">{GAMES.find(g => g.id === mode)?.title}</h2>
         <p className="mb-6 mt-3 text-muted">{mode === "echo" ? "Hear the rhythm, then copy its timing on the big drum." : mode === "count" ? "Count each drumbeat. Pick the number you heard." : "Some beats hurry. Some take their time. Can you hear the difference?"}</p>
@@ -216,6 +253,7 @@ export default function MusicPlayground() {
         {phase === "answer" && <>{mode === "echo" ? <button className="mx-auto flex h-44 w-44 touch-none flex-col items-center justify-center rounded-full border-8 border-rose-200 bg-coral shadow-soft active:scale-95" onPointerDown={e => { e.preventDefault(); tapEcho(); }} onClick={e => { if (e.detail === 0) tapEcho(); }}><Drum size={36} /><span className="mt-2 font-display text-2xl font-semibold">Tap!</span></button> : <div className="flex flex-wrap justify-center gap-3">{(mode === "count" ? [2, 3, 4, 5] : ["slow", "fast"]).map(value => <button className={`${BUTTON} min-w-16 bg-sunflower text-xl capitalize`} key={value} onClick={() => finish(value === answer.current)}>{value}</button>)}</div>}<button className="mt-6 min-h-12 rounded-full px-5 font-semibold text-violet-700 underline" onClick={listen}>Hear it again</button></>}
       </div>}
     </section>
+    {group === "create" && <MusicShelfPanel onOpen={openSaved} onPlay={playSaved} onStop={stop} playingId={playingId} />}
     <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-muted">A little note for grown-ups: start with a low volume and explore together. There’s no timer to beat and no score to lose—just listening, trying and making something joyful.</p>
   </div>;
 }
