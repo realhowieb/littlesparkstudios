@@ -18,10 +18,10 @@ export const CATALOG = [
     previewLabels: ["Number 1", "Number 2", "Number 3"],
   },
   {
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.com/dp/B0HV1592J8",
     slug: "sades-world-colors", title: "Sade's World: Colors, Shapes & Affirmations",
     blurb: "Circles, stars and rainbows, plus kind words kids can say about themselves.",
-    cover: "/books/sades-world-colors-cover-v2.png", status: "Paperback coming soon", ages: "3–6",
+    cover: "/books/sades-world-colors-cover-v2.png", status: "Paperback available", ages: "3–6",
     details: ["8 themed color activities", "8 shape activities with tracing and matching", "4 affirmation coloring and drawing activities", "A Color & Kindness Certificate", "46 paperback pages with blank activity backs"],
     previews: ["/books/colors-green.png", "/books/colors-shape.png", "/books/colors-creative.png"],
     previewLabels: ["Green: I am growing", "Shape tracing and matching", "I am creative"],

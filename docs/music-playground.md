@@ -2,26 +2,16 @@
 
 Route: `/music`. Linked from the homepage, main navigation, footer and sitemap.
 
-First version includes an eight-note C-major piano, synthesized kick/snare/hi-hat,
-30-second/64-hit in-memory song recording and replay, volume/mute/stop, and three
-rhythm games: copy the beat, count 2–5 beats, and identify fast/slow tempo.
-Recording captures instrument events, never the microphone. No audio leaves the
-browser. Songs and spark counts clear on refresh. No new accounts, APIs or dependencies.
-Pointer and native keyboard button activation are supported. The mobile purchase
-bar is hidden on this route to keep the instrument area unobstructed.
+## Activities
+- Free play: eight-note rainbow piano plus kick/snare/hi-hat, 30-second/64-hit song recording and replay.
+- Glowing keys: three original eight-note melodies, demonstration and self-paced guided practice.
+- Build a beat: three-track/eight-step loop, editable during playback, 60–140 BPM, four-loop WAV export. Grid scrolls on small screens so each step stays large enough to tap.
+- Musical colors: three color sequences, demonstration and self-paced matching.
+- Sing with Sade: original Hello Sade, counting 1–8 and A–H melodies with synchronized lyric highlighting. Instrumental accompaniment, no recorded/synthesized singing vocals.
+- Original rhythm games: copy a rhythm, count drumbeats and identify tempo.
 
-Verification: TypeScript, production build and 17 tests pass, including three music
-tests covering rhythm tolerance, incorrect sequences and note/pattern validity.
-Desktop Chrome loaded the route and reported audio playing after piano interaction.
-Full recorder/game interaction and mobile visual review still need completion:
-the native browser inspection service timed out during the review.
+Four synthesized instruments (piano, bells, xylophone and soft synth) share one audio engine with offline WAV export. Recorded events preserve instrument choices. Recording captures instrument events, never microphone input. Songs, sparks and beat grids stay in memory and clear on refresh; exported WAVs can be kept. Exports never upload audio. No new dependencies or accounts.
 
-Manual acceptance checks:
-- On iPhone/iPad Safari and Android Chrome, tap each piano key and drum pad.
-- Record several notes and drums, stop, replay, clear, and make a new song.
-- Test mute/volume during playback and stop halfway through a song.
-- Complete each game; retry and switch games while examples are playing.
-- Check keyboard Enter/Space and a 390px-wide viewport.
-- Confirm leaving the page cancels playback and refresh clears the song.
+Sade's existing artwork and encouraging directions accompany activities. Spoken directions are an optional device speech-synthesis voice, labeled accordingly; no cloned Sade voice. Sound starts on a gesture, with volume/mute/stop controls. Pending notes and beat loops are canceled when changing activities or leaving the page. Commercial mobile buybar remains hidden on this route.
 
-This implementation is a local review build; it has not been deployed.
+Verification: TypeScript, production build and 20 automated tests pass. Music tests cover rhythm tolerance, invalid sequences, aligned lyrics, playable notes, drum-step export timing and PCM WAV structure/clipping. Desktop Chrome rendered guided lesson completion and counting melody playback. Full device/audio export download checks still need an iPhone/Android pass; browser review was interrupted by user activity. Do not describe those checks as completed.
