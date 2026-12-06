@@ -20,7 +20,7 @@ export default function MobileBuyBar() {
     setShow(!dismissed);
   }, []);
 
-  if (!show || pathname === "/music") return null;
+  if (!show || pathname.startsWith("/music")) return null;
 
   const close = () => {
     setShow(false);

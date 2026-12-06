@@ -7,6 +7,7 @@ import { NOTES, ECHO_PATTERNS, matchesRhythm, type SongHit, INSTRUMENTS, type In
 import { KeepSong, MusicShelfPanel, MusicShelfProvider } from "./MusicShelf";
 import type { SavedSong } from "@/lib/music-shelf";
 import MusicStage from "./MusicStage";
+import MusicExtras from "./MusicExtras";
 import FinishMySong from "./FinishMySong";
 import MusicAdventures, { type Adventure } from "./MusicAdventures";
 import { synthesize, downloadSong } from "@/lib/music-audio";
@@ -254,6 +255,7 @@ function Playground() {
       </div>}
     </section>
     {group === "create" && <MusicShelfPanel onOpen={openSaved} onPlay={playSaved} onStop={stop} playingId={playingId} />}
+    <MusicExtras />
     <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-muted">A little note for grown-ups: start with a low volume and explore together. There’s no timer to beat and no score to lose—just listening, trying and making something joyful.</p>
   </div>;
 }

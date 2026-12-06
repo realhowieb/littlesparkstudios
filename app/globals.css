@@ -94,3 +94,38 @@ h4 {
 }
 
 .sade-guide-portrait { display: inline-block; background-image: url('/music/sade-dance-sprite-v2.png'); background-size: 400% 200%; background-position: 0 0; background-repeat: no-repeat; }
+
+.musician-certificate { width: 100%; min-height: 960px; padding: 36px 40px; border: 8px double #7c3aed; border-radius: 24px; background: #fffdf9; text-align: center; color: #243047; }
+.certificate-brand { font-size: 14px; font-weight: 800; letter-spacing: .12em; color: #6d28d9; }
+.certificate-art { display: flex; align-items: center; justify-content: center; margin: 10px auto 0; }
+.certificate-sade { width: 210px; height: 210px; flex-shrink: 0; }
+.certificate-note { color: #7c3aed; font-size: 52px; }
+.musician-certificate h2 { font-family: var(--font-fredoka), sans-serif; font-size: 52px; line-height: 1.1; margin: 10px 0 26px; }
+.certificate-presented { font-size: 19px; }
+.certificate-name { min-height: 65px; margin: 12px auto 24px; padding: 8px 0; border-bottom: 2px solid #243047; max-width: 540px; font-size: 30px; line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
+.certificate-reason { font-size: 23px; line-height: 1.5; }
+.certificate-affirmation { margin-top: 30px; font-weight: 800; font-size: 21px; color: #6d28d9; }
+.certificate-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 65px; }
+.certificate-signatures span { display: block; min-height: 32px; border-bottom: 1.5px solid #243047; font-size: 15px; }
+.certificate-signatures p { margin-top: 5px; font-size: 14px; }
+.certificate-studio { margin-top: 30px; font-size: 14px; }
+@media (max-width: 540px) {
+  .musician-certificate { padding: 24px 16px; min-height: auto; }
+  .musician-certificate h2 { font-size: 36px; }
+  .certificate-sade { width: 160px; height: 160px; }
+  .certificate-name { font-size: 25px; }
+  .certificate-reason { font-size: 18px; }
+  .certificate-affirmation { font-size: 17px; }
+  .certificate-signatures { gap: 24px; margin-top: 40px; }
+  .certificate-signatures span, .certificate-signatures p { font-size: 12px; }
+}
+@media print {
+  @page { size: letter portrait; margin: .4in; }
+  body:has(.certificate-page) { background: white; }
+  body:has(.certificate-page) > :not(main), body:has(.certificate-page) .certificate-controls { display: none !important; }
+  .certificate-page { max-width: none; margin: 0; padding: 0; }
+  .musician-certificate { width: 100%; min-height: 0; height: 10.1in; padding: 26px 32px; border-radius: 18px; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .certificate-sade { width: 190px; height: 190px; }
+  .musician-certificate h2 { font-size: 48px; }
+  .certificate-signatures { margin-top: 48px; }
+}
