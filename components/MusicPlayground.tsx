@@ -44,6 +44,7 @@ export default function MusicPlayground() {
   const [voiceGuide, setVoiceGuide] = useState(false);
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(45);
+  const [stageBeat, setStageBeat] = useState(0);
   const [active, setActive] = useState<number | null>(null);
   const [recording, setRecording] = useState(false);
   const [song, setSong] = useState<SongHit[]>([]);
@@ -115,6 +116,7 @@ export default function MusicPlayground() {
     const ctx = await audio();
     if (!ctx || !master.current || epoch !== audioEpoch.current || index < 0) return;
     synthesize(ctx, master.current, index, chosen, ctx.currentTime, voices.current);
+    setStageBeat(beat => beat + 1);
     setActive(index); later(() => setActive(current => current === index ? null : current), 180);
   }
   async function saveSong() {
@@ -181,7 +183,7 @@ export default function MusicPlayground() {
       <div className="relative mt-6 flex flex-wrap gap-2 text-sm font-semibold"><span className="rounded-full bg-white/80 px-3 py-2">Ages 3–6 + a grown-up</span><span className="rounded-full bg-white/80 px-3 py-2">Free to play</span><span className="rounded-full bg-white/80 px-3 py-2">No sign-up</span></div>
     </section>
 
-    <MusicStage active={active} band={band !== "off"} sparks={stars} />
+    <MusicStage active={active} beat={stageBeat} band={band !== "off"} sparks={stars} onPlay={index => { if (mode === "play" && !busy) hit(index); else void sound(index); }} />
 
     <div className="my-7 flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-center gap-2 font-display text-lg font-medium"><Sparkles className="text-amber-600" aria-hidden="true" /> {stars === 0 ? "Every little try is a spark" : `${stars} musical ${stars === 1 ? "spark" : "sparks"} today!`}</div>

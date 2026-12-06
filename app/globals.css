@@ -79,6 +79,7 @@ h4 {
 .stage-bop { animation: stage-bop 0.5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .stage-dance, .stage-bop { animation: none; }
+  .stage-reduced-motion { display: block; }
 }
 @media (max-width: 420px) {
   .stage-instrument { padding: 0.6rem; font-size: 1.6rem; }

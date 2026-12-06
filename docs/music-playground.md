@@ -25,3 +25,9 @@ Free play offers Gentle pop, March along and Sleepy lullaby backing rhythms. The
 Finish My Song offers three four-note starters. After the introduction, children invent up to 16 notes or 12 seconds starting with their first note. Replay and WAV export combine Sade's introduction with the recorded ending, retaining selected instruments and relative timing. Endings remain in memory only.
 
 Verification for this update: production build, typecheck and all 22 tests passed. Chrome review completed a duet, confirmed its WAV download (423 KB, Done), and started/stopped Gentle pop accompaniment. Mobile hardware checks remain outstanding.
+
+## Stage interaction fix
+
+The stage drum and piano were decorative spans, and per-note animation lasted only 180ms against a 700ms dance cycle. They are now labeled native buttons connected to the audio engine. The stage piano cycles C/E/G/high C; free-play stage taps are included in an active recording. A separate beat counter keeps animation visible for 1.4 seconds after each successful sound, including repeated notes. Let's dance now starts independent movement; Pause dancing stops it. Reduced-motion preference remains respected with a visible explanation.
+
+Verification: Chrome stage taps produced audio; Let's dance changed to Pause dancing and the character visibly tilted; pause restored the idle control. Typecheck, production build and all 22 tests passed.
