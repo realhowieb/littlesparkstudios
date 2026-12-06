@@ -67,20 +67,30 @@ h4 {
   }
 }
 
-@keyframes stage-dance {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-7px) rotate(3deg); }
+/* Eight illustrated poses: arms, feet, dress and curls change in each frame. */
+.concert-stage { background: radial-gradient(ellipse at 50% 30%, #405779 0%, #25334f 45%, #19243b 100%); }
+.concert-spotlights { background: conic-gradient(from 154deg at 18% -10%, transparent 0deg, #fef3c719 15deg, transparent 28deg), conic-gradient(from 178deg at 82% -10%, transparent 0deg, #c4b5fd22 17deg, transparent 32deg); }
+.concert-floor { background: radial-gradient(ellipse, #b5a0fa66 0%, #8177c033 55%, transparent 72%); border-bottom: 2px solid #c4b5fd33; }
+.sade-dance-sprite { position: relative; z-index: 2; width: clamp(200px, 36vw, 300px); aspect-ratio: 1; background-image: url('/music/sade-dance-sprite-v2.png'); background-size: 400% 200%; background-position: 0% 0%; background-repeat: no-repeat; filter: drop-shadow(0 6px 6px #0f172a33); }
+@keyframes sade-dance-frames {
+  0% { background-position: 0% 0%; }
+  12.5% { background-position: 33.333333% 0%; }
+  25% { background-position: 66.666667% 0%; }
+  37.5% { background-position: 100% 0%; }
+  50% { background-position: 0% 100%; }
+  62.5% { background-position: 33.333333% 100%; }
+  75% { background-position: 66.666667% 100%; }
+  87.5%, 100% { background-position: 100% 100%; }
 }
-@keyframes stage-bop {
-  0%, 100% { transform: scale(1) rotate(-5deg); }
-  50% { transform: scale(1.08) rotate(5deg); }
-}
-.stage-dance { animation: stage-dance 0.7s ease-in-out infinite; transform-origin: bottom center; }
-.stage-bop { animation: stage-bop 0.5s ease-in-out infinite; }
+.sade-dance-sprite-playing { animation: sade-dance-frames 1.4s steps(1, end) infinite; }
+.concert-shadow { position: relative; z-index: 1; display: block; width: 55%; height: 13px; margin-top: -8px; border-radius: 50%; background: #0f172a55; filter: blur(3px); }
+@keyframes concert-shadow { 0%, 50%, 100% { transform: scaleX(1); opacity: .65; } 25%, 75% { transform: scaleX(.8); opacity: .4; } }
+.concert-shadow-dancing { animation: concert-shadow 1.4s ease-in-out infinite; }
+@keyframes concert-note { 0%, 100% { transform: translateY(0) rotate(-8deg); opacity: .6; } 50% { transform: translateY(-10px) rotate(8deg); opacity: 1; } }
+.concert-note-dancing { animation: concert-note 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .stage-dance, .stage-bop { animation: none; }
+  .sade-dance-sprite-playing, .concert-shadow-dancing, .concert-note-dancing { animation: none; }
   .stage-reduced-motion { display: block; }
 }
-@media (max-width: 420px) {
-  .stage-instrument { padding: 0.6rem; font-size: 1.6rem; }
-}
+
+.sade-guide-portrait { display: inline-block; background-image: url('/music/sade-dance-sprite-v2.png'); background-size: 400% 200%; background-position: 0 0; background-repeat: no-repeat; }
