@@ -140,3 +140,14 @@ The current free offer is the **six-page Collection Sampler**: welcome, ABC lett
 ## Digital checkout
 
 Stripe-hosted one-time checkout and private Supabase download delivery are implemented behind `DIGITAL_CHECKOUT_ENABLED`. Follow [the checkout runbook](docs/digital-checkout.md) for secrets, private uploads, webhook registration and sandbox validation. The store continues showing launch notifications until every required server setting is present and checkout is explicitly enabled. Full paid books must never be committed to this repository.
+
+## sadesworld.com
+
+`/sades-world` is the home page of the Sade's World series. `middleware.ts` serves it at the front
+page of `sadesworld.com` (and sends `www.sadesworld.com` there); every other path works as on the store.
+To connect the domain once it's registered:
+
+1. Render → the `littlesparkstudios` service → Settings → Custom Domains: add `sadesworld.com` and `www.sadesworld.com`.
+2. At the registrar, add the DNS records Render shows (normally an `A` record for `@` to `216.24.57.1`,
+   and a `CNAME` for `www` to `littlesparkstudios.onrender.com`).
+3. Render issues the HTTPS certificate once DNS resolves.
